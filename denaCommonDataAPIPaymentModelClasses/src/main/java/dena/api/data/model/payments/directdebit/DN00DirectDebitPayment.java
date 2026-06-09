@@ -44,6 +44,11 @@ public class DN00DirectDebitPayment
 	@MarshallField(as="history",
 				   whenXml=@MarshallFieldAsXml(collectionElementName="item"))
 	@Getter @Setter private Collection<DN00DirectDebitPaymentHistoryItem> _history;
+	/**
+	 * Direct debit status (ACTIVE, CANCELED, EXPIRED).
+	 */
+	@MarshallField(as="paymentStatus")
+	@Getter @Setter private DN00DirectDebitStatus _paymentStatus;
 /////////////////////////////////////////////////////////////////////////////////////////
 //	METHODS
 /////////////////////////////////////////////////////////////////////////////////////////

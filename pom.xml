@@ -450,7 +450,7 @@
         <profile>
             <id>batsdlc</id>
             <properties>
-                <revision>0.3.20-SNAPSHOT</revision>
+                <revision>0.3.25-SNAPSHOT</revision>
 
                 <!-- DENA versions -->
                 <dena.api.common.version>0.3.20-SNAPSHOT</dena.api.common.version>

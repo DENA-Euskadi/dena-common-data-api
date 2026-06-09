@@ -14,7 +14,11 @@ import r01f.objectstreamer.annotations.MarshallField;
 import r01f.objectstreamer.annotations.MarshallField.MarshallFieldAsXml;
 import r01f.objectstreamer.annotations.MarshallIgnore;
 import r01f.objectstreamer.annotations.MarshallType;
-import r01f.types.datetime.*;
+import r01f.types.datetime.DayOfMonth;
+import r01f.types.datetime.HourOfDay;
+import r01f.types.datetime.MinuteOfHour;
+import r01f.types.datetime.MonthOfYear;
+import r01f.types.datetime.Year;
 
 @MarshallType(as = "scheduleItem")
 @Accessors(prefix="_")

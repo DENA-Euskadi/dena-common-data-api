@@ -40,4 +40,8 @@ public class DN00PaymentDates
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter private LocalDate _paidAt;
 
+	@MarshallField(as="issuedAt",
+			whenXml=@MarshallFieldAsXml(attr=true))
+	@Getter @Setter private LocalDate _issuedAt;
+
 }

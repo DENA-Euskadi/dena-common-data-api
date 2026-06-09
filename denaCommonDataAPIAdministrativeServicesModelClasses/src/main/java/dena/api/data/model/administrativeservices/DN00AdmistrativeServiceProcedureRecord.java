@@ -58,10 +58,24 @@ public class DN00AdmistrativeServiceProcedureRecord
 	@MarshallField(as="lastUpdatedAt",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter protected Instant _lastUpdatedAt;
+	/**
+	 * Application submission date.
+	 */
+	@MarshallField(as="applicationDate",
+			whenXml=@MarshallFieldAsXml(attr=true))
+	@Getter @Setter protected Instant _applicationDate;
+
+////////// RegNumber
+	@MarshallField(as="regNumber")
+	@Getter @Setter protected String _regNumber;
 	
 ////////// State
 	@MarshallField(as="state")
 	@Getter @Setter protected DN00AdministrativeServiceProcedureRecordState _state;
+
+////////// Interested
+	@MarshallField(as="interested")
+	@Getter @Setter protected DN00AdministrativeServiceInterested _interested;
 	
 ////////// Description
 	@MarshallField(as="descriptionByLanguage",escape=true)
