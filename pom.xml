@@ -51,6 +51,7 @@
 		<module>denaCommonDataAPIAdministrativeOfficialRegistryModelClasses</module>
 		<module>denaCommonDataAPIAdministrativeNoticeModelClasses</module>
 		<module>denaCommonDataAPIScheduleModelClasses</module>
+        <module>denaCommonDataAPIPersonDataModelClasses</module>
     </modules>
 
     <!-- ====================================================================== -->
@@ -450,14 +451,14 @@
         <profile>
             <id>batsdlc</id>
             <properties>
-                <revision>0.3.25-SNAPSHOT</revision>
+                <revision>0.3.27-SNAPSHOT</revision>
 
                 <!-- DENA versions -->
-                <dena.api.common.version>0.3.20-SNAPSHOT</dena.api.common.version>
+                <dena.api.common.version>0.3.25-SNAPSHOT</dena.api.common.version>
 
 
                 <!-- Dependencies versions R01F -->
-				<r01f.base.version>0.3.20-SNAPSHOT</r01f.base.version>
+				<r01f.base.version>0.3.25-SNAPSHOT</r01f.base.version>
 
             </properties>
         </profile>
