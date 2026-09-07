@@ -7,7 +7,7 @@ import dena.api.data.model.oids.DN00DataOrgOIDs.DN00OrgUnitOID;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
-import r01f.facets.LangDependentNamed.HasLangDependentNamedFacet;
+import r01f.facets.HasLangDependentName;
 import r01f.locale.LanguageTexts;
 import r01f.locale.LanguageTextsWrapper;
 import r01f.objectstreamer.annotations.MarshallField;
@@ -20,7 +20,7 @@ import r01f.types.url.UrlCollection;
 @Accessors(prefix="_")
 public class DN00OrgUnitReference 
   implements DN00IsDENADataModelObject,
-  			 HasLangDependentNamedFacet {
+  			 HasLangDependentName {
 	
 	private static final long serialVersionUID = 6772173558182606943L;
 

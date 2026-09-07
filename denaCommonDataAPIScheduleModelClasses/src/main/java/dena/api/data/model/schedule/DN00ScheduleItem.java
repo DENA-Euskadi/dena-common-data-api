@@ -1,5 +1,8 @@
 package dena.api.data.model.schedule;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+
 import dena.api.data.model.DN00DENADataExchangedObjectBase;
 import dena.api.data.model.DN00IsDENADataExchangedObject;
 import dena.api.data.model.oids.DN00DataScheduleIDs.DN00ScheduleItemID;
@@ -98,6 +101,23 @@ public class DN00ScheduleItem
 ////////// Location	
 	@MarshallField(as="location")
 	@Getter @Setter private DN00ScheduleItemLocation _location;
+/////////////////////////////////////////////////////////////////////////////////////////
+//	
+/////////////////////////////////////////////////////////////////////////////////////////
+	public void setAt(final LocalDateTime at) {
+		this.setYear(Year.of(at));
+		this.setMonthOfYear(MonthOfYear.of(at));
+		this.setDayOfMonth(DayOfMonth.of(at));
+		this.setHourOfDay(HourOfDay.of(at));
+		this.setMinuteOfHour(MinuteOfHour.of(at));
+	}
+	public void setAt(final Instant at) {
+		this.setYear(Year.of(at));
+		this.setMonthOfYear(MonthOfYear.of(at));
+		this.setDayOfMonth(DayOfMonth.of(at));
+		this.setHourOfDay(HourOfDay.of(at));
+		this.setMinuteOfHour(MinuteOfHour.of(at));
+	}
 /////////////////////////////////////////////////////////////////////////////////////////
 //	
 /////////////////////////////////////////////////////////////////////////////////////////	

@@ -2,6 +2,7 @@ package dena.api.data.model.oids;
 
 import dena.api.data.model.oids.DN00DataCommonDataOIDs.DN00IsDENADataExchangedObjectOID;
 import dena.api.data.model.oids.DN00DataCommonDataOIDs.DN00IsDENADataObjectOID;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import r01f.objectstreamer.annotations.MarshallType;
 
@@ -18,7 +19,7 @@ public abstract class DN00DataPersonDataOIDs {
 //	PERSON DATA
 /////////////////////////////////////////////////////////////////////////////////////////	
 	@MarshallType(as="personDataOid")
-	public record DN00PersonDataOID(String id)
+	public record DN00PersonDataOID(@Getter String id)
 	   implements DN00IsPersonDataObjectOID,
 		      DN00IsDENADataExchangedObjectOID {
 
@@ -34,7 +35,7 @@ public abstract class DN00DataPersonDataOIDs {
 		}
 	}
 	@MarshallType(as="contactDataOid")
-	public record DN00ContactDataOID(String id)
+	public record DN00ContactDataOID(@Getter String id)
 	   implements DN00IsPersonDataObjectOID,
 		      DN00IsDENADataExchangedObjectOID {
 
@@ -50,7 +51,7 @@ public abstract class DN00DataPersonDataOIDs {
 		}
 	}
 	@MarshallType(as="addressOid")
-	public record DN00AddressOID(String id)
+	public record DN00AddressOID(@Getter String id)
 	   implements DN00IsPersonDataObjectOID,
 		      DN00IsDENADataExchangedObjectOID {
 
@@ -66,7 +67,7 @@ public abstract class DN00DataPersonDataOIDs {
 		}
 	}
 	@MarshallType(as="bankDataOid")
-	public record DN00BankDataOID(String id)
+	public record DN00BankDataOID(@Getter String id)
 	   implements DN00IsPersonDataObjectOID,
 		      DN00IsDENADataExchangedObjectOID {
 
@@ -82,7 +83,7 @@ public abstract class DN00DataPersonDataOIDs {
 		}
 	}
 	@MarshallType(as="accountOid")
-	public record DN00AccountOID(String id)
+	public record DN00AccountOID(@Getter String id)
 	   implements DN00IsPersonDataObjectOID,
 		      DN00IsDENADataExchangedObjectOID {
 

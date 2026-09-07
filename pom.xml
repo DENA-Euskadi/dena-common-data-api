@@ -4,13 +4,11 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- ====================================================================== -->
-    <!-- PROPERTIES                                                             -->
-    <!-- ====================================================================== -->
-
+<!-- ====================================================================== -->
+<!-- PROPERTIES                                                             -->
+<!-- ====================================================================== -->
     <properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-
 
 		<!-- Java version -->
 		<maven.compiler.source>21</maven.compiler.source>
@@ -20,30 +18,26 @@
 		<!-- Update revision:
 				> mvn -Drevision={new revision} clean package
 		-->
-
 		<revision>DENA-COMMON-DATA-API-VERSION</revision>
 
+		<!-- Dependencies versions -->
+		<r01f.base.version>R01F-BASE-VERSION</r01f.base.version>
 
         <dena.api.common.version>DENA-COMMON-API-VERSION</dena.api.common.version>
-
-		<!-- Dependencies versions R01F -->
-		<r01f.base.version>R01F-BASE-VERSION</r01f.base.version>
     </properties>
 
-    <!-- ====================================================================== -->
-    <!-- ARTIFACT                                                               -->
-    <!-- ====================================================================== -->
-
+<!-- ====================================================================== -->
+<!-- ARTIFACT                                                               -->
+<!-- ====================================================================== -->
     <groupId>dena.api.common.data</groupId>
     <name>denaCommonDataAPI</name>
     <artifactId>denaCommonDataAPI</artifactId>
     <version>${revision}</version>
     <packaging>pom</packaging>				<!-- it's a parent project -->
 
-    <!-- ====================================================================== -->
-    <!-- MODULES                                                                -->
-    <!-- ====================================================================== -->
-
+<!-- ====================================================================== -->
+<!-- MODULES                                                                -->
+<!-- ====================================================================== -->
     <modules>
         <module>denaCommonDataAPIModelClasses</module>
 		<module>denaCommonDataAPIAdministrativeServicesModelClasses</module>
@@ -54,9 +48,9 @@
         <module>denaCommonDataAPIPersonDataModelClasses</module>
     </modules>
 
-    <!-- ====================================================================== -->
-    <!-- DEPENDENCIES                                                           -->
-    <!-- ====================================================================== -->
+<!-- ====================================================================== -->
+<!-- DEPENDENCIES                                                           -->
+<!-- ====================================================================== -->
     <dependencies>
 		<!-- ///////////////////////////////////////// -->
 		<!--  R01F: Fabric Base Model Classes          -->
@@ -68,9 +62,9 @@
 		</dependency>
     </dependencies>
 
-    <!-- ====================================================================== -->
-    <!-- PLUGINS                                                                -->
-    <!-- ====================================================================== -->
+<!-- ====================================================================== -->
+<!-- PLUGINS                                                                -->
+<!-- ====================================================================== -->
     <build>
         <!--
         Default plugin config
@@ -349,6 +343,8 @@
                 <includes>
                     <include>**/*.xml</include>
                     <include>**/*.json</include>
+                    <include>**/*.yml</include>
+                    <include>**/*.properties</include>
                 </includes>
             </resource>
             <resource>
@@ -357,9 +353,9 @@
         </resources>
     </build>
 
-    <!-- ====================================================================== -->
-    <!-- REPOSITORIES                                                           -->
-    <!-- ====================================================================== -->
+<!-- ====================================================================== -->
+<!-- REPOSITORIES                                                           -->
+<!-- ====================================================================== -->
     <!--
     IMPORTANT: IZENPE's root certificate MUST be installed at the jdk's [cert-store]
     [1] - Using a [web browser], goto to the repository url
@@ -388,24 +384,24 @@
                   most common certificate-authorities public root certificates
     -->
   	<repositories>
-		<repository>
-			<id>in-house-80-app-snapshots</id>
-			<url>https://bin.alm80.itbatera.euskadi.eus/repository/in-house-80-app-snapshots/</url>
-		</repository>
-		<repository>
-			<id>in-house-80-app-releases</id>
-			<url>https://bin.alm80.itbatera.euskadi.eus/repository/in-house-80-app-releases/</url>
-		</repository>
+  	    	<!-- EJIE REPOS -->
         <repository>
-            <id>in-house-80-app-public-releases</id>
-            <name>Repositorio in-house-app-releases</name>
-            <url>https://bin.alm80.itbatera.euskadi.eus/repository/maven-public-releases/</url>
+            <id>in-house-80-app-snapshots</id>
+            <url>https://bin.alm80.itbatera.euskadi.eus/repository/in-house-80-app-snapshots/</url>
         </repository>
-		<repository>
-			<id>in-house-80-app-group</id>
-			<url>https://bin.alm80.itbatera.euskadi.eus/repository/in-house-80-app-group/</url>
-		</repository>
-	</repositories>
+        <repository>
+            <id>in-house-80-app-releases</id>
+            <url>https://bin.alm80.itbatera.euskadi.eus/repository/in-house-80-app-releases/</url>
+        </repository>
+        <repository>
+            <id>in-house-80-app-group</id>
+            <url>https://bin.alm80.itbatera.euskadi.eus/repository/in-house-80-app-group/</url>
+        </repository>
+
+    </repositories>
+
+
+
 
 
 	<!-- ====================================================================== -->
@@ -429,28 +425,116 @@
 <!-- ====================================================================== -->
 <!-- PROFILES                                                               -->
 <!-- ====================================================================== -->
-<!--
-	"batsdlc" profile is used on gitlab compilations, this way we can set the revision and dependencies versions for artifacts deployed to nexus without changing the versions used on local environment.
--->
     <profiles>
+		<!--
+			"batsdlc" profile is used on gitlab compilations, this way we can set the revision and dependencies versions for artifacts deployed to nexus without changing the versions used on local environment.
+		-->
         <profile>
             <id>batsdlc</id>
             <properties>
-                <revision>0.3.30</revision>
+                <revision>0.4.16</revision>
 
                 <!-- DENA versions -->
-                <dena.api.common.version>0.3.30</dena.api.common.version>
+                <dena.api.common.version>0.4.16</dena.api.common.version>
 
 
 				<!-- Dependencies versions R01F -->
 				<!-- r01f.version allow us to unified the version,
 				     you can set it to a specific version for each r01f module if needed
 				-->
-				<r01f.version>0.3.30</r01f.version>
+				<r01f.version>0.4.16</r01f.version>
 
 				<r01f.base.version>${r01f.version}</r01f.base.version>
-
             </properties>
         </profile>
+
+		<!--
+		VSCODE & ECLIPSE COEXISTENCE
+		============================
+		vscode uses eclipse's JDT Language Server with Maven integration wich by default builds the project in the target/classes folder
+		when using eclipse & vscode at the SAME TIME, eclipse uses the target/classes folder and so des vscode,
+		vscode breaks eclipse's build since it deletes the target/classes folder and so do does eclipse's to vscode
+
+		Solution: use a different target build folder for vscode, this way both IDEs can coexist and build the project at the same time
+
+		"vscode-build-dir" profile is used to change the build directory when building from vscode
+
+		Also ensure to add the following to the vscode's settings.json:
+			    "maven.terminal.customEnv": [
+				    {
+				        "environmentVariable": "JAVA_HOME",
+				        "value": "c:\\develop\\java\\jdk\\jdk-25.0.2+10"
+				    },
+				    {
+				        "environmentVariable": "MAVEN_OPTS",
+				        "value": "-Xms2G -Xmx12G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -Dvscode.build=true"
+				    }
+			    ],
+			    "maven.excludedFolders": [
+			        "**/.*",
+			        "**/node_modules",
+			        "**/target",
+			        "**/vscode-target",
+			        "**/bin",
+			        "**/archetype-resources"
+			    ],
+			    "maven.executable.preferMavenWrapper": true,
+			    "maven.view": "flat",
+			    "java.configuration.maven.globalSettings": "C:\\Users\\___the-user___\\.m2\\settings.xml",
+			    "java.configuration.maven.userSettings": "",
+			    "java.maven.downloadSources": true,
+			    "java.project.explorer.showNonJavaResources": false,
+			    "java.import.maven.enabled": true,
+
+			    "java.server.launchMode": "LightWeight",
+    			"java.autobuild.enabled": false,
+    			"java.configuration.updateBuildConfiguration": "interactive",
+    			"java.project.outputPath": "vscode-target",
+    			"java.jdt.ls.java.home": "c:\\develop\\java\\jdk\\jdk-25.0.2+10",
+    			"java.jdt.ls.vmargs": "-Xmx12G -Xms2G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -Dvscode.build=true",
+    			"java.import.exclusions": [
+			        "**/.git/**",
+			        "**/target/**",
+			        "**/vscode-target/**",
+			        "**/bin/**",
+			        "**/node_modules/**",
+			        "**/.metadata/**",
+			        "**/archetype-resources/**",
+			        "**/META-INF/maven/**"
+			    ]
+		-->
+		<profile>
+	        <id>vscode-build-dir</id>
+	        <activation>
+	            <property>
+	                <name>vscode.build</name>
+	                <value>true</value>
+	            </property>
+	        </activation>
+	        <build>
+	        	<directory>vscode-target</directory>
+
+	        	<!--
+				outputDirectory and testOutputDirectory are part fo the Maven's internal Build model,
+				but they are not user-configurable elements
+
+				The output directory is effectively derived as:
+					${project.build.directory}/classes    (where project.build.directory defaults to: target)
+
+				Setting:
+					<build>
+	    				<directory>my-target</directory>
+					</build>
+				moves EVERYTHING under my-target folder:
+					my-target/classes
+					my-target/test-classes
+				But is NOT possible to change JUST the classes or test-classes subdirectory in a standard POM
+				-->
+				<!--
+	            <outputDirectory>${project.basedir}/target/vscode-classes</outputDirectory>
+	            <testOutputDirectory>${project.basedir}/target/vscode-test-classes</testOutputDirectory>
+	            -->
+	        </build>
+    	</profile>
     </profiles>
 </project>

@@ -11,7 +11,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.Accessors;
 import r01f.enums.EnumExtended;
-import r01f.facets.LangDependentNamed.HasLangDependentNamedFacet;
+import r01f.facets.HasLangDependentName;
 import r01f.locale.Language;
 import r01f.locale.LanguageTexts;
 import r01f.locale.LanguageTextsWrapper;
@@ -21,7 +21,7 @@ import r01f.locale.services.LanguageTextsBuilder;
 @RequiredArgsConstructor(access = AccessLevel.PROTECTED)
 public enum DN00OneOffPaymentSchemaFormat 
  implements EnumExtended<DN00OneOffPaymentSchemaFormat>, 
-			HasLangDependentNamedFacet {
+			HasLangDependentName {
 	// GROUP A - ADMINISTRACION LOCAL – TRIBUTOS
 	F_501("501",
 		  DN00OneOffPaymentSchemaGroup.GROUP_A_ADMINISTRACION_LOCAL,

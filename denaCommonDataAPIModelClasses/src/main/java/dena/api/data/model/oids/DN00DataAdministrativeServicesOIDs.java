@@ -2,6 +2,7 @@ package dena.api.data.model.oids;
 
 import dena.api.data.model.oids.DN00DataCommonDataOIDs.DN00IsDENADataExchangedObjectOID;
 import dena.api.data.model.oids.DN00DataCommonDataOIDs.DN00IsDENADataObjectOID;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import r01f.objectstreamer.annotations.MarshallType;
 
@@ -19,7 +20,7 @@ public abstract class DN00DataAdministrativeServicesOIDs {
 /////////////////////////////////////////////////////////////////////////////////////////	
 ////////// Service
 	@MarshallType(as="administrativeServiceOid")
-	public record DN00AdministrativeServiceOID(String id)
+	public record DN00AdministrativeServiceOID(@Getter String id)
 	   implements DN00IsAdministrativeServiceObjectOID {
 
 		public static DN00AdministrativeServiceOID forId(final String id) {
@@ -35,7 +36,7 @@ public abstract class DN00DataAdministrativeServicesOIDs {
 	}
 /////////// Procedure 
 	@MarshallType(as="administrativeServiceProcedureOid")
-	public record DN00AdministrativeServiceProcedureOID(String id)
+	public record DN00AdministrativeServiceProcedureOID(@Getter String id)
 	   implements DN00IsAdministrativeServiceObjectOID {
 
 		public static DN00AdministrativeServiceProcedureOID forId(final String id) {
@@ -51,7 +52,7 @@ public abstract class DN00DataAdministrativeServicesOIDs {
 	}
 ////////// Record (proccedings) = spanish "expediente"
 	@MarshallType(as="administrativeServiceProcedureRecordOid")
-	public record DN00AdministrativeServiceProcedureRecordOID(String id)
+	public record DN00AdministrativeServiceProcedureRecordOID(@Getter String id)
 	   implements DN00IsAdministrativeServiceObjectOID,
 				  DN00IsDENADataExchangedObjectOID {
 
@@ -70,7 +71,7 @@ public abstract class DN00DataAdministrativeServicesOIDs {
 //	Notice (spanish "notificacion")
 /////////////////////////////////////////////////////////////////////////////////////////	
 	@MarshallType(as="administrativeNoticeOid")
-	public record DN00AdministrativeNoticeOID(String id)
+	public record DN00AdministrativeNoticeOID(@Getter String id)
 	   implements DN00IsAdministrativeServiceObjectOID,
 				  DN00IsDENADataExchangedObjectOID {
 
@@ -89,7 +90,7 @@ public abstract class DN00DataAdministrativeServicesOIDs {
 //	OFFICIAL REGISTER (spanish "registro oficial")
 /////////////////////////////////////////////////////////////////////////////////////////	
 	@MarshallType(as="adminitrativeOfficialRegisterRecordOid")
-	public record DN00AdministrativeOfficialRegisterRecordOID(String id)
+	public record DN00AdministrativeOfficialRegisterRecordOID(@Getter String id)
 	   implements DN00IsAdministrativeServiceObjectOID,
 				  DN00IsDENADataExchangedObjectOID{
 

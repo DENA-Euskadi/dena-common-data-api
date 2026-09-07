@@ -1,6 +1,7 @@
 package dena.api.data.model.oids;
 
 import dena.api.data.model.oids.DN00DataCommonDataOIDs.DN00IsDENADataObjectOID;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import r01f.objectstreamer.annotations.MarshallType;
 
@@ -17,7 +18,7 @@ public abstract class DN00DataOrgOIDs {
 //	ORGANIZATION
 /////////////////////////////////////////////////////////////////////////////////////////	
 	@MarshallType(as="orgUnitOid")
-	public record DN00OrgUnitOID(String id)
+	public record DN00OrgUnitOID(@Getter String id)
 	   implements DN00IsOrgObjectOID {
 
 		public static DN00OrgUnitOID forId(final String id) {

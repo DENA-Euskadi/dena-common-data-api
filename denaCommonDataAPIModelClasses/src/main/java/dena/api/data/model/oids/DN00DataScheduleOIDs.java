@@ -2,6 +2,7 @@ package dena.api.data.model.oids;
 
 import dena.api.data.model.oids.DN00DataCommonDataOIDs.DN00IsDENADataExchangedObjectOID;
 import dena.api.data.model.oids.DN00DataCommonDataOIDs.DN00IsDENADataObjectOID;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import r01f.objectstreamer.annotations.MarshallType;
 
@@ -18,7 +19,7 @@ public abstract class DN00DataScheduleOIDs {
 //	ORGANIZATION
 /////////////////////////////////////////////////////////////////////////////////////////	
 	@MarshallType(as="schecduleItemOid")
-	public record DN00ScheduleItemOID(String id)
+	public record DN00ScheduleItemOID(@Getter String id)
 	   implements DN00IsScheduleObjectOID,
 				  DN00IsDENADataExchangedObjectOID {
 

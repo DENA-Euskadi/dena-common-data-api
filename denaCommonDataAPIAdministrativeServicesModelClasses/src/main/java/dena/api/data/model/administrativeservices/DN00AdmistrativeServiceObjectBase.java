@@ -11,7 +11,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 import r01f.facets.HasLangDependentDisplayName;
-import r01f.facets.LangDependentNamed.HasLangDependentNamedFacet;
+import r01f.facets.HasLangDependentName;
 import r01f.locale.Language;
 import r01f.locale.LanguageTexts;
 import r01f.locale.LanguageTextsWrapper;
@@ -26,7 +26,7 @@ import r01f.types.url.UrlCollection;
 public abstract class DN00AdmistrativeServiceObjectBase<SELF_TYPE extends DN00AdmistrativeServiceObjectBase<SELF_TYPE>>
            implements DN00IsAdministrativeServiceDataObject,
            			  DN00HasParticipatingOrgUnits,
-           			  HasLangDependentNamedFacet, 
+           			  HasLangDependentName, 
            			  HasLangDependentDisplayName  {
 
 	 private static final long serialVersionUID = 5412999584974046557L;

@@ -1,5 +1,7 @@
 package dena.api.data.model;
 
+import java.time.Instant;
+
 import dena.api.common.model.refs.orgconfig.DN00OrgAdminRef;
 import dena.api.common.model.refs.person.DN00PersonRef;
 import dena.api.data.model.oids.DN00DataCommonDataIDs.DN00IsDENADataExchangedObjectID;
@@ -17,6 +19,15 @@ import r01f.types.url.UrlCollectionItem;
 
 /**
  * Base class for "main" objects exchanged between the origin administration and DENA.
+ * 
+ * BEWARE!!	It's VERY IMPORTANT that the origin administration provides the last time the data was modified at the origin administration side
+ * 			since it's used by DENA CORE to determine the UI status of NEW/UPDATED/UNCHANGED of the [data]
+ * 
+ * The UI status of NEW/UPDATED/UNCHANGED is determined by comparing:
+ * 		- This _lastModifiedAt field received from the [admin]
+ * 		- The last time the [data type] was RETRIEVED from the [admin] (it's stored at the [history] table)
+ * If the _lastModifiedAt field value is NEWER than the last time the [data type] was RETRIEVED from the [admin], then the UI status is NEW/UPDATED
+ * 
  * @param <O>
  * @param <I>
  * @param <SELF_TYPE>
@@ -30,14 +41,14 @@ public abstract class DN00DENADataExchangedObjectBase<O extends DN00IsDENADataEx
 /////////////////////////////////////////////////////////////////////////////////////////
 //	ORIGIN ADMIN REF (optional; will be completed by DENA CORE if not provided)
 /////////////////////////////////////////////////////////////////////////////////////////	
-	@MarshallField(as="originAdminRef")
-	@Getter @Setter protected DN00OrgAdminRef _originAdminRef;
+	@MarshallField(as="originAdmin")
+	@Getter @Setter protected DN00OrgAdminRef _originAdmin;
 	
 /////////////////////////////////////////////////////////////////////////////////////////
 //	ABOUT PERRSON REF (optional; will be completed by DENA CORE if not provided)
 /////////////////////////////////////////////////////////////////////////////////////////	
-	@MarshallField(as="aboutPersonRef")
-	@Getter @Setter protected DN00PersonRef _aboutPersonRef;
+	@MarshallField(as="aboutPerson")
+	@Getter @Setter protected DN00PersonRef _aboutPerson;
 	
 /////////////////////////////////////////////////////////////////////////////////////////
 //	ORIGIN ASSIGNED OID & ID
@@ -57,18 +68,34 @@ public abstract class DN00DENADataExchangedObjectBase<O extends DN00IsDENADataEx
 	@Getter @Setter protected UrlCollection _urls;
 	
 /////////////////////////////////////////////////////////////////////////////////////////
+//	LAST CHANGED AT
+/////////////////////////////////////////////////////////////////////////////////////////
+	/**
+	 * The last time the data was modified at the origin administration side
+	 * This field is VERY IMPORTANT because it is used by DENA CORE to determine 
+	 * the UI status of NEW/UPDATED/UNCHANGED of the [data]
+	 * 
+	 * The UI status of NEW/UPDATED/UNCHANGED is determined by comparing:
+	 * 		- This _lastChangedAt field received from the [admin]
+	 * 		- The last time the [data type] was RETRIEVED from the [admin] (it's stored at the [history] table)
+	 * If the _lastChangedAt field value is NEWER than the last time the [data type] was RETRIEVED from the [admin], then the UI status is NEW/UPDATED
+	 */
+	@MarshallField(as="lastChangedAt",
+				   whenXml=@MarshallFieldAsXml(attr=true))
+	@Getter @Setter protected Instant _lastChangedAt;
+/////////////////////////////////////////////////////////////////////////////////////////
 //	FLUENT API
 /////////////////////////////////////////////////////////////////////////////////////////	
 ////////// Origin admin ref
 	@SuppressWarnings("unchecked")
 	public SELF_TYPE withOriginAdmin(final DN00OrgAdminRef originAdminRef) {
-		this.setOriginAdminRef(originAdminRef);
+		this.setOriginAdmin(originAdminRef);
 		return (SELF_TYPE)this;
 	}
 ////////// About person ref
 	@SuppressWarnings("unchecked")
 	public SELF_TYPE aboutPerson(final DN00PersonRef aboutPersonRef) {
-		this.setAboutPersonRef(aboutPersonRef);
+		this.setAboutPerson(aboutPersonRef);
 		return (SELF_TYPE)this;
 	}
 ////////// OID & ID

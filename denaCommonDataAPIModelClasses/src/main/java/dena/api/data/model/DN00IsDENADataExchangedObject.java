@@ -1,5 +1,7 @@
 package dena.api.data.model;
 
+import java.time.Instant;
+
 import dena.api.common.model.oids.orgconfig.DN00OrgConfigIDs.DN00OrgAdminID;
 import dena.api.common.model.oids.orgconfig.DN00OrgConfigOIDs.DN00OrgAdminOID;
 import dena.api.common.model.oids.person.DN00PersonID;
@@ -22,26 +24,40 @@ public interface DN00IsDENADataExchangedObject
          extends DN00IsDENADataModelObject,
          		 HasLangDependentDisplayName {
 /////////////////////////////////////////////////////////////////////////////////////////
+//	
+/////////////////////////////////////////////////////////////////////////////////////////
+	/**
+	 * The last time the data was modified at the origin administration side
+	 * This field is VERY IMPORTANT because it is used by DENA CORE to determine 
+	 * the UI status of NEW/UPDATED/UNCHANGED of the [data]
+	 * 
+	 * The UI status of NEW/UPDATED/UNCHANGED is determined by comparing:
+	 * 		- This _lastChangedAt field received from the [admin]
+	 * 		- The last time the [data type] was RETRIEVED from the [admin] (it's stored at the [history] table)
+	 * If the _lastChangedAt field value is NEWER than the last time the [data type] was RETRIEVED from the [admin], then the UI status is NEW/UPDATED
+	 */
+	public Instant getLastChangedAt();	
+/////////////////////////////////////////////////////////////////////////////////////////
 //	ORIGIN ADMIN REF (optional; will be completed by DENA CORE if not provided)
 /////////////////////////////////////////////////////////////////////////////////////////	
-	public DN00OrgAdminRef getOriginAdminRef();
+	public DN00OrgAdminRef getOriginAdmin();
 	
 	public default DN00OrgAdminOID getOriginAdminOid() {
-		return this.getOriginAdminRef() != null ? this.getOriginAdminRef().getOid() : null;
+		return this.getOriginAdmin() != null ? this.getOriginAdmin().getOid() : null;
 	}
 	public default DN00OrgAdminID getOriginAdminId() {
-		return this.getOriginAdminRef() != null ? this.getOriginAdminRef().getId() : null;
+		return this.getOriginAdmin() != null ? this.getOriginAdmin().getId() : null;
 	}
 /////////////////////////////////////////////////////////////////////////////////////////
 //	ABOUT PERRSON REF (optional; will be completed by DENA CORE if not provided)
 /////////////////////////////////////////////////////////////////////////////////////////	
-	public DN00PersonRef getAboutPersonRef();
+	public DN00PersonRef getAboutPerson();
 	
 	public default DN00PersonOID getAboutPersonOid() {
-		return this.getAboutPersonRef() != null ? this.getAboutPersonRef().getOid() : null;
+		return this.getAboutPerson() != null ? this.getAboutPerson().getOid() : null;
 	}
 	public default DN00PersonID getAboutPersonId() {
-		return this.getAboutPersonRef() != null ? this.getAboutPersonRef().getId() : null;
+		return this.getAboutPerson() != null ? this.getAboutPerson().getId() : null;
 	}
 /////////////////////////////////////////////////////////////////////////////////////////
 //	

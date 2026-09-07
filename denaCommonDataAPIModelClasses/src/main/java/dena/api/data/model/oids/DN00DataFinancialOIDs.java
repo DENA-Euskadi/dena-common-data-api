@@ -5,6 +5,7 @@ import java.util.function.Function;
 import dena.api.data.model.oids.DN00DataCommonDataOIDs.DN00IsDENADataExchangedObjectOID;
 import dena.api.data.model.oids.DN00DataCommonDataOIDs.DN00IsDENADataObjectOID;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import r01f.annotations.Immutable;
 import r01f.objectstreamer.annotations.MarshallType;
@@ -23,7 +24,7 @@ public abstract class DN00DataFinancialOIDs {
 /////////////////////////////////////////////////////////////////////////////////////////
 	@MarshallType(as="paymentOid")
 	@Immutable
-	public record DN00PaymentOID(String id)
+	public record DN00PaymentOID(@Getter String id)
 	   implements DN00IsFinancialObjectOID,
 				  DN00IsDENADataExchangedObjectOID {
 		
