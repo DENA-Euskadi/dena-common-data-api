@@ -3,11 +3,6 @@ package dena.api.data.model.payments.oneoff;
 import java.time.Instant;
 
 import dena.api.data.model.DN00IsDENADataModelObject;
-import dena.api.data.model.oids.DN00DataFinancialIDs.DN00PaymentProcessorID;
-import dena.api.data.model.oids.DN00DataFinancialIDs.DN00PaymentTransactionID;
-import dena.api.data.model.payments.DN00PaymentDevice;
-import dena.api.data.model.payments.DN00PaymentMedium;
-import dena.api.data.model.payments.DN00PaymentStateCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
@@ -18,6 +13,11 @@ import r01f.objectstreamer.annotations.MarshallField;
 import r01f.objectstreamer.annotations.MarshallField.MarshallFieldAsXml;
 import r01f.objectstreamer.annotations.MarshallIgnore;
 import r01f.objectstreamer.annotations.MarshallType;
+import r01f.types.payments.PaymentDevice;
+import r01f.types.payments.PaymentIDs.PaymentProcessorID;
+import r01f.types.payments.PaymentIDs.PaymentTransactionID;
+import r01f.types.payments.PaymentMedium;
+import r01f.types.payments.PaymentStateCode;
 
 @MarshallType(as="oneOffPaymentData")
 @Accessors(prefix="_")
@@ -36,7 +36,7 @@ public class DN00OneOffPaymentData
 	 */
 	@MarshallField(as="forStatus",
 				   whenXml=@MarshallFieldAsXml(attr=true))
-	@Getter @Setter private DN00PaymentStateCode _code;
+	@Getter @Setter private PaymentStateCode _code;
 	/**
 	 * When
 	 */
@@ -50,13 +50,13 @@ public class DN00OneOffPaymentData
 	 */
 	@MarshallField(as="medium",
 				   whenXml=@MarshallFieldAsXml(attr=true))
-	@Getter @Setter private DN00PaymentMedium _medium;
+	@Getter @Setter private PaymentMedium _medium;
 	/**
 	 * The device (web browser, mobile app, in person...) 
 	 */
 	@MarshallField(as="device",
 				   whenXml=@MarshallFieldAsXml(attr=true))
-	@Getter @Setter private DN00PaymentDevice _device;
+	@Getter @Setter private PaymentDevice _device;
 	
 ////////// Transaction ID
 	/**
@@ -64,13 +64,13 @@ public class DN00OneOffPaymentData
 	 */
 	@MarshallField(as="paymentProcessorId",
 				   whenXml=@MarshallFieldAsXml(attr=true))
-	@Getter @Setter private DN00PaymentProcessorID _paymentProcessorId; 
+	@Getter @Setter private PaymentProcessorID _paymentProcessorId; 
 	/**
 	 * The transaction ID at the financial entity 
 	 */
 	@MarshallField(as="paymentProcessorTransactionId",
 				   whenXml=@MarshallFieldAsXml(attr=true))
-	@Getter @Setter private DN00PaymentTransactionID _paymentProcessorTransactionId;
+	@Getter @Setter private PaymentTransactionID _paymentProcessorTransactionId;
 	
 ////////// Message (for error status)
 	@MarshallField(as="messageByLang",escape=true)
@@ -94,44 +94,44 @@ public class DN00OneOffPaymentData
 	public DN00OneOffPaymentData() {
 		// default no-args constructor
 	}
-	public DN00OneOffPaymentData(final DN00PaymentStateCode code) {
+	public DN00OneOffPaymentData(final PaymentStateCode code) {
 		_code = code;
 	}
 	public static DN00OneOffPaymentData createCompletedSuccessfully() {
-		return new DN00OneOffPaymentData(DN00PaymentStateCode.COMPLETED);
+		return new DN00OneOffPaymentData(PaymentStateCode.COMPLETED);
 	}
 	public static DN00OneOffPaymentData createPending() {
-		return new DN00OneOffPaymentData(DN00PaymentStateCode.PENDING);
+		return new DN00OneOffPaymentData(PaymentStateCode.PENDING);
 	}
 	public static DN00OneOffPaymentData createRejectedByPaymentProcessor() {
-		return new DN00OneOffPaymentData(DN00PaymentStateCode.REJECTED_BY_PAYMENT_PROCESSOR);
+		return new DN00OneOffPaymentData(PaymentStateCode.REJECTED_BY_PAYMENT_PROCESSOR);
 	}
 	public static DN00OneOffPaymentData createCancelledByIssuer() {
-		return new DN00OneOffPaymentData(DN00PaymentStateCode.CANCELLED_BY_ISSUER);
+		return new DN00OneOffPaymentData(PaymentStateCode.CANCELLED_BY_ISSUER);
 	}
 	public static DN00OneOffPaymentData createWithErrorWhenProcessingPayment() {
-		return new DN00OneOffPaymentData(DN00PaymentStateCode.ERROR_WHEN_PROCESSING_PAYMENT);
+		return new DN00OneOffPaymentData(PaymentStateCode.ERROR_WHEN_PROCESSING_PAYMENT);
 	}
 /////////////////////////////////////////////////////////////////////////////////////////
 //	FLUENT API
 /////////////////////////////////////////////////////////////////////////////////////////	
-	public DN00OneOffPaymentData withCode(final DN00PaymentStateCode code) {
+	public DN00OneOffPaymentData withCode(final PaymentStateCode code) {
 		this.setCode(code);
 		return this;
 	}
-	public DN00OneOffPaymentData withMedium(final DN00PaymentMedium medium) {
+	public DN00OneOffPaymentData withMedium(final PaymentMedium medium) {
 		this.setMedium(medium);
 		return this;
 	}
-	public DN00OneOffPaymentData withDevice(final DN00PaymentDevice device) {
+	public DN00OneOffPaymentData withDevice(final PaymentDevice device) {
 		this.setDevice(device);
 		return this;
 	}
-	public DN00OneOffPaymentData withPaymentProcessorId(final DN00PaymentProcessorID paymentProcessorId) {
+	public DN00OneOffPaymentData withPaymentProcessorId(final PaymentProcessorID paymentProcessorId) {
 		this.setPaymentProcessorId(paymentProcessorId);
 		return this;
 	}
-	public DN00OneOffPaymentData withPaymentProcessorTransactionId(final DN00PaymentTransactionID paymentProcessorTransactionId) {
+	public DN00OneOffPaymentData withPaymentProcessorTransactionId(final PaymentTransactionID paymentProcessorTransactionId) {
 		this.setPaymentProcessorTransactionId(paymentProcessorTransactionId);
 		return this;
 	}

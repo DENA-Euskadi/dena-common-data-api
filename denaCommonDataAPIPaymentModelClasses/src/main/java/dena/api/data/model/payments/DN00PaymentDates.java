@@ -29,12 +29,19 @@ public class DN00PaymentDates
 	@Getter @Setter private LocalDate _dueDate;
 	/**
 	 * The due date	
+	 * 		- one off payment: the date when the payment with surcharge must be done
+	 */
+	@MarshallField(as="surchargeDueDate",
+				   whenXml=@MarshallFieldAsXml(attr=true))
+	@Getter @Setter private LocalDate _surchargeDueDate;
+	/**
+	 * The due date	
 	 */
 	@MarshallField(as="surchargedAt",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter private LocalDate _surchargedAt;
 	/**
-	 * The payment date (if any)	
+	 * The payment date (if any)
 	 */
 	@MarshallField(as="paidAt",
 				   whenXml=@MarshallFieldAsXml(attr=true))

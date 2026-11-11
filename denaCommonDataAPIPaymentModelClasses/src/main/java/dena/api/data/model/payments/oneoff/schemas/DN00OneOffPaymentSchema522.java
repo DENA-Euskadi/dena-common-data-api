@@ -18,32 +18,32 @@ import r01f.types.datetime.DayOfYear;
 import r01f.types.datetime.Year;
 
 
-public record DN00OneOffPaymentSchema522(DN00OneOffPaymentGeoAdministrativeUnits         emisora,
-										 DN00OneOffPaymentReferenceWithControlDigits     referencia,
-										 DN00OneOffPaymentSchema522KeyWhenOnTime         identificadorSINRecargo,
-										 DN00OneOffPaymentAmount importeSINRecargo,
-										 DN00OneOffPaymentSchema522KeyWhenSurcharged identificadorCONRecargo,
-										 DN00OneOffPaymentAmount importeCONRecargo) 
+public record DN00OneOffPaymentSchema522(DN00OneOffPaymentGeoAdministrativeUnits     issuer,
+										 DN00OneOffPaymentReferenceWithControlDigits reference,
+										 DN00OneOffPaymentSchema522KeyWhenOnTime     identificationWithoutSurcharge,
+										 DN00OneOffPaymentAmount                     amountWithoutSurcharge,
+										 DN00OneOffPaymentSchema522KeyWhenSurcharged identificationWithSurcharge,
+										 DN00OneOffPaymentAmount                     amountWithSurcharge) 
    implements DN00IsOneOffPaymentSchema {
 /////////////////////////////////////////////////////////////////////////////////////////
 //	ALTERNATIVE CONSTRUCTORS
 /////////////////////////////////////////////////////////////////////////////////////////	
-	public DN00OneOffPaymentSchema522 ( DN00OneOffPaymentIssuerOrg  emisora,	
-									    DN00OneOffPaymentReference  referencia,
-									    DN00OneOffPaymentKey        identificadorSINRecargo,
-									    DN00OneOffPaymentAmount     importeSINRecargo,
-									    DN00OneOffPaymentKey        identificadorCONRecargo,
-									    DN00OneOffPaymentAmount     importeCONRecargo
+	public DN00OneOffPaymentSchema522 ( DN00OneOffPaymentIssuerOrg  issuer,
+									    DN00OneOffPaymentReference  reference,
+									    DN00OneOffPaymentKey        identificationWithoutSurcharge,
+									    DN00OneOffPaymentAmount     amountWithoutSurcharge,
+									    DN00OneOffPaymentKey        identificationWithSurcharge,
+									    DN00OneOffPaymentAmount     amountWithSurcharge
 									    
 										) {
 		
-		this (DN00OneOffPaymentGeoAdministrativeUnits.from(emisora), 
-		     DN00OneOffPaymentReferenceWithControlDigits.from(referencia,
+		this (DN00OneOffPaymentGeoAdministrativeUnits.from(issuer), 
+		     DN00OneOffPaymentReferenceWithControlDigits.from(reference,
 		                                                      4),//number of digits of control
-		     DN00OneOffPaymentSchema522KeyWhenOnTime.from(identificadorSINRecargo.asString()),				
-		     importeSINRecargo,
-		     DN00OneOffPaymentSchema522KeyWhenSurcharged.from(identificadorCONRecargo.asString()),
-		     importeCONRecargo
+		     DN00OneOffPaymentSchema522KeyWhenOnTime.from(identificationWithoutSurcharge.asString()),
+		     amountWithoutSurcharge,
+		     DN00OneOffPaymentSchema522KeyWhenSurcharged.from(identificationWithSurcharge.asString()),
+		     amountWithSurcharge
 			);		
 		
 			
@@ -56,12 +56,12 @@ public record DN00OneOffPaymentSchema522(DN00OneOffPaymentGeoAdministrativeUnits
 		return String.join("",	// no delimiter
 						   "90",
 						   DN00OneOffPaymentSchemaFormat.F_522.getId(),
-						   this.emisora.asString(),
-						   this.referencia.asString(),
-						   this.identificadorSINRecargo.asString(),
-						   this.importeSINRecargo.asStringLeftPaddedWithZeros(8),
-						   this.identificadorCONRecargo.asString(),
-						   this.importeCONRecargo.asStringLeftPaddedWithZeros(8));
+						   this.issuer.asString(),
+						   this.reference.asString(),
+						   this.identificationWithoutSurcharge.asString(),
+						   this.amountWithoutSurcharge.asStringLeftPaddedWithZeros(8),
+						   this.identificationWithSurcharge.asString(),
+						   this.amountWithSurcharge.asStringLeftPaddedWithZeros(8));
 	}
 /////////////////////////////////////////////////////////////////////////////////////////
 //	PARSE
@@ -104,7 +104,7 @@ public record DN00OneOffPaymentSchema522(DN00OneOffPaymentGeoAdministrativeUnits
 			
 		 
 		 
-		 DN00OneOffPaymentSchema522KeyWhenSurcharged  identificadorConRecargo =  new  DN00OneOffPaymentSchema522KeyWhenSurcharged(identificadorSINRecargo.ejercicioDevengo(),
+		 DN00OneOffPaymentSchema522KeyWhenSurcharged  identificadorConRecargo =  new  DN00OneOffPaymentSchema522KeyWhenSurcharged(identificadorSINRecargo.accrualPeriod(),
 																												                  Year.from(matcher.group(12)),  //last  year
 																												                  DayOfYear.fromString(matcher.group(13)));
 		 DN00OneOffPaymentAmount importeConRecargo =    DN00OneOffPaymentAmount.from(matcher.group(14));

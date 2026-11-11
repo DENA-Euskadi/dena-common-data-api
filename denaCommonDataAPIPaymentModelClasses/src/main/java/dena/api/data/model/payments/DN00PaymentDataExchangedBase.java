@@ -17,8 +17,12 @@ import r01f.locale.LanguageTexts;
 import r01f.locale.LanguageTextsWrapper;
 import r01f.objectstreamer.annotations.MarshallField;
 import r01f.objectstreamer.annotations.MarshallField.MarshallFieldAsXml;
+import r01f.types.payments.PaymentType;
 import r01f.types.url.Url;
 
+/**
+ * Shared payment fields; only specialized payment models can be instantiated.
+ */
 @Accessors(prefix="_")
 public abstract class DN00PaymentDataExchangedBase<SELF_TYPE extends DN00PaymentDataExchangedBase<SELF_TYPE>>
   			  extends DN00DENADataExchangedObjectBase<DN00PaymentOID,DN00PaymentID,
@@ -35,7 +39,7 @@ public abstract class DN00PaymentDataExchangedBase<SELF_TYPE extends DN00Payment
 	 * The procedure record where this record belongs to
 	 * (the record contains information about the service and procedure)
 	 */
-	@MarshallField(as="procedureRecord")
+	@MarshallField(as="record")
 	@Getter @Setter protected DN00AdmistrativeServiceProcedureRecord _record;
 	
 ////////// Org units
@@ -52,7 +56,7 @@ public abstract class DN00PaymentDataExchangedBase<SELF_TYPE extends DN00Payment
 	 */
 	@MarshallField(as="paymentType",
 				   whenXml=@MarshallFieldAsXml(attr=true))
-	@Getter @Setter protected DN00PaymentType _paymentType;
+	@Getter @Setter protected PaymentType _paymentType;
 	/**
 	 * Payment subject
 	 */
@@ -77,7 +81,7 @@ public abstract class DN00PaymentDataExchangedBase<SELF_TYPE extends DN00Payment
 	public DN00PaymentDataExchangedBase() {
 		// default constructor
 	}
-	public DN00PaymentDataExchangedBase(final DN00PaymentType paymentType) {
+	public DN00PaymentDataExchangedBase(final PaymentType paymentType) {
 		_paymentType = paymentType;
 	}
 /////////////////////////////////////////////////////////////////////////////////////////

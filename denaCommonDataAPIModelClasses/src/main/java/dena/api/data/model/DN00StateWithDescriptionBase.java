@@ -12,7 +12,8 @@ import r01f.objectstreamer.annotations.MarshallField.MarshallFieldAsXml;
 import r01f.objectstreamer.annotations.MarshallIgnore;
 
 @Accessors(prefix="_")
-public abstract class DN00StateWithDescriptionBase<C extends Enum<C> & EnumExtended<C>> 
+public abstract class DN00StateWithDescriptionBase<C extends Enum<C> & EnumExtended<C>,
+												   SELF_TYPE extends DN00StateWithDescriptionBase<C,SELF_TYPE>> 
            implements DN00IsDENADataModelObject,
   			 		  HasLangDependentDescription{
 	
@@ -31,8 +32,9 @@ public abstract class DN00StateWithDescriptionBase<C extends Enum<C> & EnumExten
 	 */
 	@MarshallField(as="description")
 	@Getter @Setter protected LanguageTexts _descriptionByLanguage;
+	
 	@MarshallIgnore
-	@Getter protected final LanguageTextsWrapper<DN00StateWithDescriptionBase> _description = LanguageTextsWrapper.atHasLangDependentDescriptionFacet(this);
+	@Getter protected final transient LanguageTextsWrapper<SELF_TYPE> _description = LanguageTextsWrapper.atHasLangDependentDescriptionFacet((SELF_TYPE)this);
 /////////////////////////////////////////////////////////////////////////////////////////
 //	CONSTRUCTOR & BUILDER
 /////////////////////////////////////////////////////////////////////////////////////////	
@@ -42,5 +44,9 @@ public abstract class DN00StateWithDescriptionBase<C extends Enum<C> & EnumExten
 	protected DN00StateWithDescriptionBase(final C code) {
 		this();
 		_stateCode = code;
+	}
+	protected DN00StateWithDescriptionBase(final C code,final LanguageTexts descriptionByLanguage) {
+		this(code);
+		_descriptionByLanguage = descriptionByLanguage;
 	}
 }

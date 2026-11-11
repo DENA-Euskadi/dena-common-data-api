@@ -5,9 +5,9 @@ import java.util.regex.Pattern;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
-import r01f.guids.OID;
 import r01f.objectstreamer.annotations.MarshallPolymorphicTypeInfo;
 import r01f.objectstreamer.annotations.MarshallPolymorphicTypeInfo.MarshalTypeInfoIncludeCase;
+import r01f.oids.OID;
 import r01f.objectstreamer.annotations.MarshallType;
 import r01f.types.CanBeRepresentedAsString;
 import r01f.types.money.Money;
@@ -269,24 +269,27 @@ public abstract class DN00OneOffPaymentSchemaParts {
 			return this.id;
 		}
 	}
-	public record DN00OneOffPaymentGeoAdministrativeUnits(DN00OneOffPaymentGeoAdministrativeUnitLevel2ID provincia,
-											       		  DN00OneOffPaymentGeoAdministrativeUnitLevel3ID municipio,
+	public record DN00OneOffPaymentGeoAdministrativeUnits(DN00OneOffPaymentGeoAdministrativeUnitLevel2ID province,
+											       		  DN00OneOffPaymentGeoAdministrativeUnitLevel3ID municipality,
 											       		  DN00OneOffPaymentControlDigits controlDigits) 
 	   implements CanBeRepresentedAsString {		
 		
 		private static final Pattern ISSUER_PATTERN = Pattern.compile("(\\d{2})(\\d{3})(\\d{1})");
 		
-		public DN00OneOffPaymentGeoAdministrativeUnits(final DN00OneOffPaymentGeoAdministrativeUnitLevel2ID provincia,
-											    	   final DN00OneOffPaymentGeoAdministrativeUnitLevel3ID municipio) {
-			this(provincia,municipio,
-				 DN00OneOffPaymentGeoAdministrativeUnits.computeControlDigits(provincia,municipio));
+		public DN00OneOffPaymentGeoAdministrativeUnits(final DN00OneOffPaymentGeoAdministrativeUnitLevel2ID province,
+											    	   final DN00OneOffPaymentGeoAdministrativeUnitLevel3ID municipality) {
+			this(province,municipality,
+				 DN00OneOffPaymentGeoAdministrativeUnits.computeControlDigits(province,municipality));
 		}
 		
+		public DN00OneOffPaymentIssuerOrg asIssuerOrg() {
+			return DN00OneOffPaymentIssuerOrg.from(this.asString());
+		}
 		
 		@Override
 		public String asString() {
 			return String.join("",	// no separator, just concatenation
-							   this.provincia.asString(),this.municipio.asString(),
+							   this.province.asString(),this.municipality.asString(),
 							   this.controlDigits.asString());
 		}
 		
@@ -297,20 +300,20 @@ public abstract class DN00OneOffPaymentSchemaParts {
 		// Control digits
 		public boolean validatesControlDigits() {
 			return this.controlDigits != null
-				&& this.controlDigits.equals(DN00OneOffPaymentGeoAdministrativeUnits.computeControlDigits(this.provincia,this.municipio));
+				&& this.controlDigits.equals(DN00OneOffPaymentGeoAdministrativeUnits.computeControlDigits(this.province,this.municipality));
 		}
-		public static DN00OneOffPaymentControlDigits computeControlDigits(final DN00OneOffPaymentGeoAdministrativeUnitLevel2ID provincia,
-											       						  final DN00OneOffPaymentGeoAdministrativeUnitLevel3ID municipio) {
+		public static DN00OneOffPaymentControlDigits computeControlDigits(final DN00OneOffPaymentGeoAdministrativeUnitLevel2ID province,
+											       						  final DN00OneOffPaymentGeoAdministrativeUnitLevel3ID municipality) {
 			// TODO compute control digits
 			throw new UnsupportedOperationException("Not implemented yet");
 		}
 
 
-		public static DN00OneOffPaymentGeoAdministrativeUnits from(final DN00OneOffPaymentIssuerOrg emisora) {
-			Matcher matcher = ISSUER_PATTERN.matcher(emisora.toString());			
+		public static DN00OneOffPaymentGeoAdministrativeUnits from(final DN00OneOffPaymentIssuerOrg issuer) {
+			Matcher matcher = ISSUER_PATTERN.matcher(issuer.toString());			
 			if (!matcher.matches()) {
 				throw new IllegalArgumentException(" [DN00OneOffPaymentGeoAdministrativeUnits] Only valid for C60 shcemas"
-																+ " Invalid issuser format: " + emisora.asString());
+																+ " Invalid issuser format: " + issuer.asString());
 			}
 			return new DN00OneOffPaymentGeoAdministrativeUnits(	DN00OneOffPaymentGeoAdministrativeUnitLevel2ID.from(matcher.group(1)),
 																DN00OneOffPaymentGeoAdministrativeUnitLevel3ID.from(matcher.group(2)),

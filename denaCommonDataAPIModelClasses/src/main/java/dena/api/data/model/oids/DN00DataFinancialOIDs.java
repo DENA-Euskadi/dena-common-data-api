@@ -2,8 +2,8 @@ package dena.api.data.model.oids;
 
 import java.util.function.Function;
 
-import dena.api.data.model.oids.DN00DataCommonDataOIDs.DN00IsDENADataExchangedObjectOID;
-import dena.api.data.model.oids.DN00DataCommonDataOIDs.DN00IsDENADataObjectOID;
+import dena.api.common.model.oids.data.DN00DataCommonDataOIDs.DN00IsDENADataExchangedObjectOID;
+import dena.api.common.model.oids.data.DN00DataCommonDataOIDs.DN00IsDENADataObjectOID;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

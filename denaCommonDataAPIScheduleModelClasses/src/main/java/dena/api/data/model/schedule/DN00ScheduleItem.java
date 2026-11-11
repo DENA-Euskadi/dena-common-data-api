@@ -5,6 +5,8 @@ import java.time.LocalDateTime;
 
 import dena.api.data.model.DN00DENADataExchangedObjectBase;
 import dena.api.data.model.DN00IsDENADataExchangedObject;
+import dena.api.data.model.administrativeservices.DN00AdmistrativeServiceProcedureRecord;
+import dena.api.data.model.administrativeservices.DN00IsAdministrativeServiceProcedureRecordDependent;
 import dena.api.data.model.oids.DN00DataScheduleIDs.DN00ScheduleItemID;
 import dena.api.data.model.oids.DN00DataScheduleOIDs.DN00ScheduleItemOID;
 import lombok.Getter;
@@ -17,6 +19,7 @@ import r01f.objectstreamer.annotations.MarshallField;
 import r01f.objectstreamer.annotations.MarshallField.MarshallFieldAsXml;
 import r01f.objectstreamer.annotations.MarshallIgnore;
 import r01f.objectstreamer.annotations.MarshallType;
+import r01f.types.contact.ContactInfo;
 import r01f.types.datetime.DayOfMonth;
 import r01f.types.datetime.HourOfDay;
 import r01f.types.datetime.MinuteOfHour;
@@ -29,13 +32,20 @@ public class DN00ScheduleItem
 	 extends DN00DENADataExchangedObjectBase<DN00ScheduleItemOID,DN00ScheduleItemID,
 	 										 DN00ScheduleItem>
   implements DN00IsScheduleDataObject,
+  			 DN00IsAdministrativeServiceProcedureRecordDependent,
   			 DN00IsDENADataExchangedObject {
 	
 	private static final long serialVersionUID = 4215986993539476021L;
 /////////////////////////////////////////////////////////////////////////////////////////
 //	FIELDS
 /////////////////////////////////////////////////////////////////////////////////////////
-////////// Date
+//////////// --- Record (expediente) where this [administrative notice] belongs to (if any)
+	/**
+	 * Record (expediente) where this [administrative notice] belongs to (if any)
+	 */
+	@MarshallField(as="record")
+	@Getter @Setter protected DN00AdmistrativeServiceProcedureRecord _record;
+////////// --- Date
 	@MarshallField(as="year",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter private Year _year;
@@ -48,7 +58,7 @@ public class DN00ScheduleItem
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter private DayOfMonth _dayOfMonth;
 	
-////////// Time
+////////// --- Time
 	@MarshallField(as="hourOfDay",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter private HourOfDay _hourOfDay;	
@@ -62,10 +72,14 @@ public class DN00ScheduleItem
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter private int _durationMinutes;
 	
-////////// Priority
+////////// --- Priority (high, medium, low...) & type (reminder, in-person appointment, phone call appointment, video call appointment, chat appointment)
 	@MarshallField(as="priority",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter private DN00ScheduleItemPriority _priority;
+	
+	@MarshallField(as="type",
+				   whenXml=@MarshallFieldAsXml(attr=true))
+	@Getter @Setter private DN00ScheduleItemType _type;
 	
 ////////// Subject & details
 	@MarshallField(as="subject",
@@ -83,24 +97,12 @@ public class DN00ScheduleItem
 																								_subjectByLanguage = langText;
 																							}
 																					  });
-	@MarshallField(as="details",
-				   whenXml=@MarshallFieldAsXml(attr=true))
-	@Getter @Setter private LanguageTexts _detailsByLanguage;
-	@MarshallIgnore
-	@Getter private final LanguageTextsWrapper<DN00ScheduleItem> _details = LanguageTextsWrapper.at(this)
-																				.wrap(new HasLanguageTexts() {
-																							@Override
-																							public LanguageTexts get() {
-																								return _detailsByLanguage;
-																							}
-																							@Override
-																							public void set(final LanguageTexts langText) {
-																								_detailsByLanguage = langText;
-																							}
-																					  });
-////////// Location	
-	@MarshallField(as="location")
-	@Getter @Setter private DN00ScheduleItemLocation _location;
+////////// Location	(use GeoPositionBuilder to build a GeoPosition)
+	/**
+	 * Contact: includes the address, phone, email, etc. of the person to contact for this schedule item
+	 */
+	@MarshallField(as="contactInfo")
+	@Getter @Setter private ContactInfo _contactInfo;
 /////////////////////////////////////////////////////////////////////////////////////////
 //	
 /////////////////////////////////////////////////////////////////////////////////////////

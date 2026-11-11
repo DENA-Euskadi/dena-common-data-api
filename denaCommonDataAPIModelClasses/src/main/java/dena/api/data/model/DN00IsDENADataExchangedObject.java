@@ -10,6 +10,7 @@ import dena.api.common.model.refs.orgconfig.DN00OrgAdminRef;
 import dena.api.common.model.refs.person.DN00PersonRef;
 import r01f.facets.HasLangDependentDisplayName;
 import r01f.locale.Language;
+import r01f.locale.LanguageTexts;
 import r01f.objectstreamer.annotations.MarshallPolymorphicTypeInfo;
 import r01f.types.collections.CollectionItemID;
 import r01f.types.url.Url;
@@ -83,5 +84,12 @@ public interface DN00IsDENADataExchangedObject
 	}
 	public default Url getUrl(final Language lang,final String tag) {
 		return this.getUrl(lang,null,tag);
+	}
+/////////////////////////////////////////////////////////////////////////////////////////
+//	HasLangDependentDisplayName
+/////////////////////////////////////////////////////////////////////////////////////////
+	@Override
+	public default LanguageTexts getDisplayNameByLanguage() {
+		return null;
 	}
 }

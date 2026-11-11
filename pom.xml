@@ -24,6 +24,7 @@
 		<r01f.base.version>R01F-BASE-VERSION</r01f.base.version>
 
         <dena.api.common.version>DENA-COMMON-API-VERSION</dena.api.common.version>
+        <dena.api.common.interop.version>DENA-COMMON-INTEROP-API-VERSION</dena.api.common.interop.version>
     </properties>
 
 <!-- ====================================================================== -->
@@ -42,10 +43,14 @@
         <module>denaCommonDataAPIModelClasses</module>
 		<module>denaCommonDataAPIAdministrativeServicesModelClasses</module>
 		<module>denaCommonDataAPIPaymentModelClasses</module>
-		<module>denaCommonDataAPIAdministrativeOfficialRegisterModelClasses</module>
 		<module>denaCommonDataAPIAdministrativeNoticeModelClasses</module>
 		<module>denaCommonDataAPIScheduleModelClasses</module>
         <module>denaCommonDataAPIPersonDataModelClasses</module>
+		<module>denaCommonDataAPIPersonCredentialModelClasses</module>
+		<module>denaCommonDataAPIEconomicBenefitModelClasses</module>
+		<module>denaCommonDataAPIAdministrativeLedgerModelClasses</module>
+		<module>denaCommonDataAPIAdministrativePersonRegisterModelClasses</module>
+		<module>denaCommonDataAPIPersonEnrollmentModelClasses</module>
     </modules>
 
 <!-- ====================================================================== -->
@@ -431,18 +436,24 @@
 		-->
         <profile>
             <id>batsdlc</id>
+
+            <!-- TEMPORAL DELETE
+			<activation>
+                <activeByDefault>true</activeByDefault>
+           </activation> -->
+
             <properties>
-                <revision>0.4.16</revision>
+                <revision>0.5.20-SNAPSHOT</revision>
 
                 <!-- DENA versions -->
-                <dena.api.common.version>0.4.16</dena.api.common.version>
-
+                <dena.api.common.version>0.5.20-SNAPSHOT</dena.api.common.version>
+                <dena.api.common.interop.version>0.5.20-SNAPSHOT</dena.api.common.interop.version>
 
 				<!-- Dependencies versions R01F -->
 				<!-- r01f.version allow us to unified the version,
 				     you can set it to a specific version for each r01f module if needed
 				-->
-				<r01f.version>0.4.16</r01f.version>
+				<r01f.version>0.5.20-SNAPSHOT</r01f.version>
 
 				<r01f.base.version>${r01f.version}</r01f.base.version>
             </properties>

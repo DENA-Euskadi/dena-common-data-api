@@ -12,23 +12,23 @@ import r01f.types.datetime.DayOfYear;
 import r01f.types.datetime.Year;
 
 @Slf4j
-public record DN00OneOffPaymentSchema522KeyWhenOnTime(DN00OneOffPaymentSubject tributo,
-													  Year ejercicioDevengo,
-													  LocalDate fechaLimitePago) 
+public record DN00OneOffPaymentSchema522KeyWhenOnTime(DN00OneOffPaymentSubject tax,
+													  Year accrualPeriod, // ejercicio de devengo
+													  LocalDate julianDueDate) 
    implements CanBeRepresentedAsString {
 	 
 	private static final Pattern KEY_PATTERN = Pattern.compile("(\\d{1})(\\d{3})(\\d{2})(\\d{1})(\\d{3})");
 /////////////////////////////////////////////////////////////////////////////////////////
 //	ALTERNATIVE CONSTRUCTOR
 /////////////////////////////////////////////////////////////////////////////////////////		
-	public DN00OneOffPaymentSchema522KeyWhenOnTime(   DN00OneOffPaymentSubject tributo,
-									                  Year ejercicioDevengo,       // Ej: 26 // accrualYeat
-									                  Year fechalimiteAnyo, //      Ej: 6 (Año de la fecha límite)
-									                  DayOfYear fechaJulina    // Ej: Objeto con el día juliano 201
+	public DN00OneOffPaymentSchema522KeyWhenOnTime(   DN00OneOffPaymentSubject tax,
+									                  Year accrualPeriod,       // Ej: 26 // accrualYeat
+									                  Year dueDateYear, //      Ej: 6 (Año de la fecha límite)
+									                  DayOfYear julianDueDateDay    // Ej: Objeto con el día juliano 201
     ) {	        
-		this( tributo,
-			  ejercicioDevengo, 
-		      DayOfYear.toLocalDate(fechaJulina,ejercicioDevengo,fechalimiteAnyo));
+		this( tax,
+			  accrualPeriod, 
+		      DayOfYear.toLocalDate(julianDueDateDay,accrualPeriod,dueDateYear));
 	}
 	
 	  public static  DN00OneOffPaymentSchema522KeyWhenOnTime from(final String keyAsString) {
@@ -50,9 +50,9 @@ public record DN00OneOffPaymentSchema522KeyWhenOnTime(DN00OneOffPaymentSubject t
 	@Override
 	public String asString() {
 		return String.join("",	// no separator, just concatenation						   
-						   this.tributo.asString(),
-						   this.ejercicioDevengo.asStringInCentury(),					// only the last 2 digits of the year
-						   Year.of(this.fechaLimitePago.getYear()).asStringInDecade(),	// last digit of the year 
-						   DayOfYear.of(this.fechaLimitePago).asStringLeftPaddedWithZero());				// day of year with 3 digits
+						   this.tax.asString(),
+						   this.accrualPeriod.asStringInCentury(),					// only the last 2 digits of the year
+						   Year.of(this.julianDueDate.getYear()).asStringInDecade(),	// last digit of the year 
+						   DayOfYear.of(this.julianDueDate).asStringLeftPaddedWithZero());				// day of year with 3 digits
 	}
 }

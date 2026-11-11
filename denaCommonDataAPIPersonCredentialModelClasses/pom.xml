@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ====================================================================== -->
+    <!-- PARENT                                                                 -->
+    <!-- ====================================================================== -->
+    <parent>
+        <groupId>dena.api.common.data</groupId>
+        <artifactId>denaCommonDataAPI</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+
+    <!-- ====================================================================== -->
+    <!-- ARTIFACT                                                               -->
+    <!-- ====================================================================== -->
+    <name>denaCommonDataAPIPersonCredentialModelClasses</name>
+    <artifactId>denaCommonDataAPIPersonCredentialModelClasses</artifactId>
+    <packaging>jar</packaging>
+
+    <!-- ====================================================================== -->
+    <!-- DEPENDENCIES                                                           -->
+    <!-- ====================================================================== -->
+    <dependencies>
+		<!-- ///////////////////////////////////////// -->
+		<!--  DENA Data: Common Model                  -->
+		<!-- ///////////////////////////////////////// -->		
+		<dependency>
+			<groupId>dena.api.common.data</groupId>
+			<artifactId>denaCommonDataAPIModelClasses</artifactId>
+			<version>${revision}</version>
+		</dependency>
+		
+		<!-- ///////////////////////////////////////// -->
+		<!--  DENA Data: Admin Services Model          -->
+		<!-- ///////////////////////////////////////// -->		
+		<dependency>
+			<groupId>dena.api.common.data</groupId>
+			<artifactId>denaCommonDataAPIAdministrativeServicesModelClasses</artifactId>
+			<version>${revision}</version>
+		</dependency>
+    </dependencies>
+</project>

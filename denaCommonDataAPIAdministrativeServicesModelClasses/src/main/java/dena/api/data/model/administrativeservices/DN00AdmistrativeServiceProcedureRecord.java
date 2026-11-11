@@ -1,6 +1,5 @@
 package dena.api.data.model.administrativeservices;
 
-import java.time.Instant;
 import java.util.List;
 
 import dena.api.data.model.DN00DENADataExchangedObjectBase;
@@ -17,7 +16,6 @@ import r01f.facets.HasLangDependentDescription;
 import r01f.locale.LanguageTexts;
 import r01f.locale.LanguageTextsWrapper;
 import r01f.objectstreamer.annotations.MarshallField;
-import r01f.objectstreamer.annotations.MarshallField.MarshallFieldAsXml;
 import r01f.objectstreamer.annotations.MarshallType;
 
 @MarshallType(as = "administrativeServiceProcedureRecord")
@@ -33,7 +31,7 @@ public class DN00AdmistrativeServiceProcedureRecord
 /////////////////////////////////////////////////////////////////////////////////////////
 //	FIELDS
 /////////////////////////////////////////////////////////////////////////////////////////
-////////// Service and procedure where this record belongs to
+////////// ---  Service and procedure where this record belongs to
 	/**
 	 * The service where this record belongs to
 	 */
@@ -45,37 +43,19 @@ public class DN00AdmistrativeServiceProcedureRecord
 	@MarshallField(as="procedure")
 	@Getter @Setter protected DN00AdministrativeServiceProcedure _procedure;	
 
-////////// Dates
-	/**
-	 * The record creation date
-	 */
-	@MarshallField(as="createdAt",
-				   whenXml=@MarshallFieldAsXml(attr=true))
-	@Getter @Setter protected Instant _createdAt;	
-	/**
-	 * The last update	
-	 */
-	@MarshallField(as="lastUpdatedAt",
-				   whenXml=@MarshallFieldAsXml(attr=true))
-	@Getter @Setter protected Instant _lastUpdatedAt;
+////////// --- Application
 	/**
 	 * Application submission date.
 	 */
-	@MarshallField(as="applicationDate",
-			whenXml=@MarshallFieldAsXml(attr=true))
-	@Getter @Setter protected Instant _applicationDate;
-
-////////// RegNumber
-	@MarshallField(as="regNumber")
-	@Getter @Setter protected String _regNumber;
+	@MarshallField(as="applicationData")
+	@Getter @Setter protected DN00AdmistrativeServiceProcedureApplicationData _applicationData;
 	
-////////// State
-	@MarshallField(as="state")
-	@Getter @Setter protected DN00AdministrativeServiceProcedureRecordState _state;
-
-////////// Interested
-	@MarshallField(as="interested")
-	@Getter @Setter protected DN00AdministrativeServiceInterested _interested;
+////////// Record
+	/**
+	 * The record data
+	 */
+	@MarshallField(as="recordData")
+	@Getter @Setter protected DN00AdmistrativeServiceProcedureRecordData _recordData;
 	
 ////////// Description
 	@MarshallField(as="descriptionByLanguage",escape=true)
@@ -110,7 +90,7 @@ public class DN00AdmistrativeServiceProcedureRecord
 					: null;
 	}
 	public LanguageTexts getStateDescriptionByLanguage() {
-		return this.getState() != null ? this.getState().getDescriptionByLanguage()
-									   : null;
+		return this.getRecordData() != null ? this.getRecordData().getStateDescriptionByLanguage()
+									   		: null;
 	}
 }

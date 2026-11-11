@@ -3,8 +3,6 @@ package dena.api.data.model.payments.directdebit;
 import java.time.LocalDate;
 
 import dena.api.data.model.DN00IsDENADataModelObject;
-import dena.api.data.model.payments.DN00PaymentMedium;
-import dena.api.data.model.payments.DN00PaymentMediumHint;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
@@ -12,6 +10,8 @@ import r01f.objectstreamer.annotations.MarshallField;
 import r01f.objectstreamer.annotations.MarshallField.MarshallFieldAsXml;
 import r01f.objectstreamer.annotations.MarshallType;
 import r01f.types.datetime.TimeFrequency;
+import r01f.types.payments.PaymentMedium;
+import r01f.types.payments.PaymentMediumHint;
 
 @MarshallType(as="directDebitData")
 @Accessors(prefix="_")
@@ -25,7 +25,7 @@ public class DN00DirectDebitData
 	/**
 	 * When the direct debit was set
 	 */
-	@MarshallField(as="startDate",
+	@MarshallField(as="startedAt",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter private LocalDate _setAt;
 	/**
@@ -46,12 +46,12 @@ public class DN00DirectDebitData
 	 */
 	@MarshallField(as="medium",
 				   whenXml=@MarshallFieldAsXml(attr=true))
-	@Getter @Setter private DN00PaymentMedium _medium;
+	@Getter @Setter private PaymentMedium _medium;
 	/**
-	 * A "hint" of the direct debit (e.g. the last 4 digits of the credit card, the bank account number, etc)
+	 * A "hint" of the medium data (e.g. the last 4 digits of the credit card, the bank account number, etc)
 	 * This is just a hint for the user, it doesn't have to be the actual bank account number or credit card number
 	 */
 	@MarshallField(as="mediumHint",
 				   whenXml=@MarshallFieldAsXml(attr=true))
-	@Getter @Setter private DN00PaymentMediumHint _mediumHint;
+	@Getter @Setter private PaymentMediumHint _mediumHint;
 }

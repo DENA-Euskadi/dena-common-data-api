@@ -14,11 +14,11 @@ import r01f.objectstreamer.annotations.MarshallType;
 
 
 @MarshallType(as="schema", typeId = "schema507")
-public record DN00OneOffPaymentSchema507(   DN00OneOffPaymentIssuerOrg  emisora,			
-										    DN00OneOffPaymentFamily     sufijo,		
-										    DN00OneOffPaymentReference  referencia,
-										    DN00OneOffPaymentKey        identificacion,
-										    DN00OneOffPaymentAmount     importe) 
+public record DN00OneOffPaymentSchema507(   DN00OneOffPaymentIssuerOrg  issuer,
+										    DN00OneOffPaymentFamily     suffix,
+										    DN00OneOffPaymentReference  reference,
+										    DN00OneOffPaymentKey        identification,
+										    DN00OneOffPaymentAmount     amount) 
    implements DN00IsOneOffPaymentSchema {
 /////////////////////////////////////////////////////////////////////////////////////////
 //	
@@ -28,11 +28,11 @@ public record DN00OneOffPaymentSchema507(   DN00OneOffPaymentIssuerOrg  emisora,
 		return String.join("",	// no delimiter
 						   "90",
 						   DN00OneOffPaymentSchemaFormat.F_507.getId(),
-						   this.emisora.asString(),
-						   this.sufijo.asString(),
-						   this.referencia.asString(),
-						   this.identificacion.asString(),
-						   this.importe.asStringLeftPaddedWithZeros(10),
+						   this.issuer.asString(),
+						   this.suffix.asString(),
+						   this.reference.asString(),
+						   this.identification.asString(),
+						   this.amount.asStringLeftPaddedWithZeros(10),
 						   "0"); //Parity Digit
 	}
 /////////////////////////////////////////////////////////////////////////////////////////

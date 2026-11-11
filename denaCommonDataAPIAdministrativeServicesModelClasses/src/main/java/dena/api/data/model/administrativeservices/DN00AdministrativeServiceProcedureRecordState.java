@@ -8,7 +8,8 @@ import r01f.objectstreamer.annotations.MarshallType;
 @MarshallType(as="administrativeServiceProcedureRecordState")
 @Accessors(prefix="_")
 public class DN00AdministrativeServiceProcedureRecordState 
-	 extends DN00StateWithDescriptionBase<DN00AdministrativeServiceProcedureRecordStateCode>
+	 extends DN00StateWithDescriptionBase<DN00AdministrativeServiceProcedureRecordStateCode,
+	 									  DN00AdministrativeServiceProcedureRecordState>
   implements DN00IsAdministrativeServiceDataObject,
   			 HasLangDependentDescription{
 	

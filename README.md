@@ -1,5 +1,90 @@
 # 🧩 denaCommonDataAPIClasses
 
+## Resumen del modelo de datos
+
+El catálogo contiene **17 entradas**, definidas en
+[DN00DataTypeEnum.java](denaCommonDataAPIModelClasses/src/main/java/dena/api/data/model/DN00DataTypeEnum.java).
+Cuando un dato genérico tiene sentido por sí mismo, su clase base es concreta y
+se puede instanciar. Las especializaciones heredan los campos comunes y añaden
+los propios. Pagos es una excepción: su base es abstracta y no existe un pago
+genérico independiente.
+
+### Catálogo, módulos e identificadores de marshaller
+
+La última columna muestra el identificador almacenado en el enumerado y el valor
+`as` de `@MarshallType` del modelo.
+
+| Enumerado | Descripción del dato | Módulo Java | Identificador marshaller |
+|---|---|---|---|
+| `ADMINISTRATIVE_NOTICE` | Notificación o aviso administrativo dirigido a una persona. | `denaCommonDataAPIAdministrativeNoticeModelClasses` | `administrativeNotice` |
+| `ADMINISTRATIVE_RECORD` | Expediente asociado a un procedimiento administrativo. | `denaCommonDataAPIAdministrativeServicesModelClasses` | `administrativeServiceProcedureRecord` |
+| `ADMINISTRATIVE_LEDGER` | Datos de un libro o registro administrativo. | `denaCommonDataAPIAdministrativeLedgerModelClasses` | `administrativeLedger` |
+| `SCHEDULE` | Elemento de agenda: recordatorio o cita. | `denaCommonDataAPIScheduleModelClasses` | `scheduleItem` |
+| `ECONOMIC_BENEFIT` | Prestación o ayuda económica concedida a una persona. | `denaCommonDataAPIEconomicBenefitModelClasses` | `economicBenefit` |
+| `PERSON_DATA` | Datos de contacto y cuentas bancarias de una persona. | `denaCommonDataAPIPersonDataModelClasses` | `personData` |
+| `PERSON_MEDICAL_DATA` | Datos personales ampliados con tarjeta sanitaria, seguro, médico y centro. | `denaCommonDataAPIPersonDataModelClasses` | `personMedicalData` |
+| `PERSON_CREDENTIAL` | Acreditación personal, como un carné o una licencia. | `denaCommonDataAPIPersonCredentialModelClasses` | `personCredential` |
+| `PERSON_CREDENTIAL_FOR_BASQUE_LANGUAGE_DEGREE` | Acreditación del nivel de euskera y su entidad certificadora. | `denaCommonDataAPIPersonCredentialModelClasses` | `personCredentialForBasqueLanguageDegree` |
+| `PERSON_ENROLLMENT` | Datos comunes de una inscripción o matrícula. | `denaCommonDataAPIPersonEnrollmentModelClasses` | `personEnrollment` |
+| `PERSON_ACADEMIC_ENROLLMENT` | Matrícula de estudios con año académico y nivel. | `denaCommonDataAPIPersonEnrollmentModelClasses` | `personAcademicEnrollment` |
+| `ADMINISTRATIVE_PERSON_REGISTER` | Inscripción genérica de una persona en un registro administrativo. | `denaCommonDataAPIAdministrativePersonRegisterModelClasses` | `administrativePersonRegister` |
+| `ADMINISTRATIVE_PERSON_REGISTER_FOR_HOUSING_PEV` | Inscripción vinculada a la prestación de vivienda (PEV). | `denaCommonDataAPIAdministrativePersonRegisterModelClasses` | `administrativePersonRegisterForHousingPEV` |
+| `ADMINISTRATIVE_PERSON_REGISTER_FOR_LAST_WILL` | Inscripción en el registro de últimas voluntades. | `denaCommonDataAPIAdministrativePersonRegisterModelClasses` | `administrativePersonRegisterForLastWill` |
+| `ADMINISTRATIVE_PERSON_REGISTER_FOR_REVISION_PEV` | Aviso de próxima revisión PEV con fechas de inicio y fin. | `denaCommonDataAPIAdministrativePersonRegisterModelClasses` | `administrativePersonRegisterForRevisionPEV` |
+| `PAYMENT_ONE_OFF_PAYMENT` | Pago puntual con importes, fechas y datos de cobro. | `denaCommonDataAPIPaymentModelClasses` | `oneOffPayment` |
+| `PAYMENT_DIRECT_DEBIT_PAYMENT` | Pago domiciliado con próximos cargos, historial y estado. | `denaCommonDataAPIPaymentModelClasses` | `directDebitPayment` |
+
+### Bases y especializaciones
+
+| Base Java | ¿Instanciable? | Clases que heredan directamente de ella |
+|---|---|---|
+| `DN00PersonData` | Sí | `DN00PersonMedicalData` |
+| `DN00PersonCredential` | Sí | `DN00PersonCredentialForBasqueLanguageDegree` |
+| `DN00PersonEnrollmentBase` | Sí | `DN00PersonAcademicEnrollment` |
+| `DN00AdministrativePersonRegisterEntryBase` | Sí | `DN00AdministrativePersonRegisterForHousingPEV`, `DN00AdministrativePersonRegisterForLastWill`, `DN00AdministrativePersonRegisterForRevisionPEV` |
+| `DN00PaymentDataExchangedBase` | No, abstracta | `DN00OneOffPayment`, `DN00DirectDebitPayment` |
+
+Las bases técnicas `DN00DENADataExchangedObjectBase` y
+`DN00DENADataExchangedNOTIdentifiedObject` siguen siendo abstractas y pertenecen a
+`denaCommonDataAPIModelClasses`, junto con el enumerado y los ID/OID.
+Notificaciones, expedientes, agenda, prestaciones económicas y libros
+administrativos tienen modelos concretos sin especializaciones en estas fuentes.
+
+### Campos específicos
+
+- **Datos personales:** la base mantiene contacto y cuentas bancarias por composición.
+- **Datos médicos:** `DN00PersonMedicalData` hereda lo común y añade `medicalPassId`
+  (tarjeta sanitaria individual), `medicalInsuranceId` (seguro médico),
+  `doctorFullName` (médico asignado) y `medicalCenterGeoPosition` (ubicación del centro).
+  No incluye diagnósticos, tratamientos ni historial clínico.
+- **Credencial de euskera:** nivel CEFR (`CEFRTier`) y entidad certificadora
+  (`certifyingEntityByLanguage`).
+- **Matrícula académica:** `academicYear` y `levelByLanguage`.
+- **Registros de personas:** vivienda PEV y últimas voluntades no añaden campos;
+  revisión PEV añade `startDate` y `endDate`.
+- **Pagos:** el puntual añade importes, fechas, esquema y datos del pago; el
+  domiciliado añade domiciliación, próximo cargo, historial y estado.
+  El puntual conserva además `typeId="payment"`, distinto de `as="oneOffPayment"`.
+
+### Estado y cambios de contrato
+
+- `ADMINISTRATIVE_REGISTER` está retirado y sustituido por `ADMINISTRATIVE_LEDGER`.
+- La familia de credenciales usa `PERSON_CREDENTIAL` en el enumerado,
+  `personCredential...` en serialización, y `DN00PersonCredentialID` y
+  `DN00PersonCredentialOID` como identificadores Java. Los nombres anteriores
+  se han retirado sin alias.
+- `personEnrollment` identifica la matrícula genérica; la académica usa
+  `personAcademicEnrollment`.
+- El bloque anidado `personData.medicalData` se ha retirado: los datos médicos se
+  intercambian como `personMedicalData`, con los campos médicos directamente en
+  el objeto y los campos comunes heredados.
+- Los productores, consumidores y registros externos de serialización deben
+  migrar de forma coordinada a estos contratos. Pagos conserva su contrato original.
+
+Los módulos modificados se han compilado localmente con el perfil Maven `default`.
+Las comprobaciones de identificadores y anotaciones de credenciales, y de herencia
+y campos de la especialización médica, han pasado.
+
 ## 📘 Descripción funcional
 
 El módulo **`denaCommonDataAPIClasses`** forma parte del ecosistema **DENA** y define las **clases base de modelado de datos**, **identificadores comunes** y **utilidades de validación** compartidas por todos los dominios funcionales del sistema (*records*, *procedures*, *services*, *states*, etc.).
@@ -194,12 +279,7 @@ Instant instant = DN01ValidationUtils.parseIsoLoose("2024-05-01T12:00:00+02:00")
 
 ## 🧩 Versión
 
-`0.0.1-SNAPSHOT`  
-Compilado con **Java 21** y conforme al estándar de la **Factoría de Software DENA** para módulos comunes de datos.
+`0.5.20-SNAPSHOT`  
+Compilado con **Java 21**.
 
 ---
-
-## 👥 Autoría
-
-Desarrollador: **Teknei - Factoría de Software DENA**  
-Uso restringido a proyectos internos y dependencias del ecosistema DENA.

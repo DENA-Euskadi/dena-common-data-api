@@ -8,8 +8,9 @@ public enum DN00AdministrativeNoticeStateCode
  implements EnumExtended<DN00AdministrativeNoticeStateCode> {
     /**
      * Notification has been issued but not yet read.
+     * (once read it can be either acknowledged or rejected by the recipient)
      */
-    PENDING_TO_BE_READED_BY_DESTINATION,
+    PENDING_TO_BE_READ_BY_DESTINATION,
     /**
      * Notification has been read by the recipient.
      */
@@ -33,8 +34,8 @@ public enum DN00AdministrativeNoticeStateCode
 /////////////////////////////////////////////////////////////////////////////////////////
 //	
 /////////////////////////////////////////////////////////////////////////////////////////	
-	public boolean isPendingToBeReadedByDestination() {
-		return this == PENDING_TO_BE_READED_BY_DESTINATION;
+	public boolean isPendingToBeReadByDestination() {
+		return this == PENDING_TO_BE_READ_BY_DESTINATION;
 	}
 	public boolean isAcknowledgedByDestination() {
 		return this == ACKNOWLEDGED_BY_DESTINATION;
@@ -42,7 +43,7 @@ public enum DN00AdministrativeNoticeStateCode
 	public boolean isRejectedByDestination() {
 		return this == REJECTED_BY_DESTINATION;
 	}
-	public boolean isReadedByDestination() {
+	public boolean isReadByDestination() {
 		return this == ACKNOWLEDGED_BY_DESTINATION
 			|| this == REJECTED_BY_DESTINATION;
 	}

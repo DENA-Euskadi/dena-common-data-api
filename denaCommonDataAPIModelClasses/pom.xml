@@ -33,6 +33,11 @@
 			<version>${dena.api.common.version}</version>
 		</dependency>
         <dependency>
+            <groupId>dena.api.common</groupId>
+            <artifactId>denaCommonInteropAPIModelClasses</artifactId>
+            <version>${dena.api.common.interop.version}</version>
+        </dependency>
+        <dependency>
             <groupId>r01.fabric.base</groupId>
             <artifactId>r01fModelClasses</artifactId>
             <version>${r01f.base.version}</version>

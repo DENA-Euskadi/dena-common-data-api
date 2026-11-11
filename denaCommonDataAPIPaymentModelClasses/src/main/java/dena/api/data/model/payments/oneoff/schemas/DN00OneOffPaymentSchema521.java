@@ -14,30 +14,43 @@ import dena.api.data.model.payments.oneoff.schemas.DN00OneOffPaymentSchemaParts.
 import dena.api.data.model.payments.oneoff.schemas.DN00OneOffPaymentSchemaParts.DN00OneOffPaymentReference;
 import dena.api.data.model.payments.oneoff.schemas.DN00OneOffPaymentSchemaParts.DN00OneOffPaymentReferenceWithControlDigits;
 import dena.api.data.model.payments.oneoff.schemas.DN00OneOffPaymentSchemaParts.DN00OneOffPaymentSubject;
+import r01f.objectstreamer.annotations.MarshallType;
 import r01f.types.datetime.DayOfYear;
 import r01f.types.datetime.Year;
 
-public record DN00OneOffPaymentSchema521(DN00OneOffPaymentGeoAdministrativeUnits     emisora,
-										 DN00OneOffPaymentReferenceWithControlDigits referencia,
-										 DN00OneOffPaymentSchema521Key               identificacion,
-										 DN00OneOffPaymentAmount importe) 
+@MarshallType(as="schema", typeId = "schema521")
+public record DN00OneOffPaymentSchema521(DN00OneOffPaymentIssuerOrg                  issuer,
+										 DN00OneOffPaymentReferenceWithControlDigits reference,
+										 DN00OneOffPaymentKey                        identification,
+										 DN00OneOffPaymentAmount                     amount) 
    implements DN00IsOneOffPaymentSchema{
 /////////////////////////////////////////////////////////////////////////////////////////
 // ALTERNATIVE CONSTRUCTORS
 /////////////////////////////////////////////////////////////////////////////////////////
-	public DN00OneOffPaymentSchema521 ( DN00OneOffPaymentIssuerOrg  emisora,	
-			                            DN00OneOffPaymentReference  referencia,
-									    DN00OneOffPaymentKey        identificacion,
-									    DN00OneOffPaymentAmount     importe) {
-	
-		this (DN00OneOffPaymentGeoAdministrativeUnits.from(emisora), 
-			  DN00OneOffPaymentReferenceWithControlDigits.from(referencia,
-					                                           2),//number of digits of control
-			  DN00OneOffPaymentSchema521Key.from(identificacion.asString()),				
-			  importe);		
-	}	
 		
-/////////////////////////////////////////////////////////////////////////////////////////
+	public DN00OneOffPaymentSchema521(DN00OneOffPaymentGeoAdministrativeUnits     issuer,
+									  DN00OneOffPaymentReferenceWithControlDigits referenceWithControlDigits,
+									  DN00OneOffPaymentSchema521Key               schema,
+									  DN00OneOffPaymentAmount                     amount) {
+		this(issuer.asIssuerOrg(),
+			 referenceWithControlDigits,
+			 schema.asPaymentKey(),
+			 amount);
+	}
+
+	public DN00OneOffPaymentSchema521 ( DN00OneOffPaymentIssuerOrg  issuer,
+			                            DN00OneOffPaymentReference  reference,
+									    DN00OneOffPaymentKey        identification,
+									    DN00OneOffPaymentAmount     amount) {
+	
+		this (issuer, 
+			  DN00OneOffPaymentReferenceWithControlDigits.from(reference,
+					                                           2),//number of digits of control
+			  identification,
+			  amount);
+	}	
+
+	/////////////////////////////////////////////////////////////////////////////////////////
 //	
 /////////////////////////////////////////////////////////////////////////////////////////	
 	@Override
@@ -45,10 +58,10 @@ public record DN00OneOffPaymentSchema521(DN00OneOffPaymentGeoAdministrativeUnits
 		return String.join("",	// no delimiter
 						   "90",
 						   DN00OneOffPaymentSchemaFormat.F_521.getId(),
-						   this.emisora.asString(),
-						   this.referencia.asString(),
-						   this.identificacion.asString(),
-						   this.importe.asStringLeftPaddedWithZeros(8),
+						   this.issuer.asString(),
+						   this.reference.asString(),
+						   this.identification.asString(),
+						   this.amount.asStringLeftPaddedWithZeros(8),
 				           "0"); //Parity Digit);
 	}
 /////////////////////////////////////////////////////////////////////////////////////////

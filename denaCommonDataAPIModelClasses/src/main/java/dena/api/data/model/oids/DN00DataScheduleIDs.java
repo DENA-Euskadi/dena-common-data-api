@@ -1,7 +1,7 @@
 package dena.api.data.model.oids;
 
-import dena.api.data.model.oids.DN00DataCommonDataIDs.DN00IsDENADataExchangedObjectID;
-import dena.api.data.model.oids.DN00DataCommonDataIDs.DN00IsDENADataObjectID;
+import dena.api.common.model.oids.data.DN00DataCommonDataIDs.DN00IsDENADataExchangedObjectID;
+import dena.api.common.model.oids.data.DN00DataCommonDataIDs.DN00IsDENADataObjectID;
 import dena.api.data.model.oids.DN00DataScheduleOIDs.DN00ScheduleItemOID;
 import lombok.NoArgsConstructor;
 import r01f.objectstreamer.annotations.MarshallType;

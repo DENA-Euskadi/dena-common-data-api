@@ -33,21 +33,19 @@ public class DN00AdministrativeNotice
 ///////////////////////////////////////////////////////////////////////////////
 //	FIELDS
 //////////////////////////////////////////////////////////////////////////////
-////////// Service and procedure and record where this record belongs to
+////////// --- Record (expediente) where this [administrative notice] belongs to (if any)
 	/**
-	 * The procedure record where this record belongs to
+	 * Record (expediente) where this [administrative notice] belongs to (if any)
 	 */
-	@MarshallField(as="procedureRecord")
+	@MarshallField(as="record")
 	@Getter @Setter protected DN00AdmistrativeServiceProcedureRecord _record;
-	
-////////// Type
+
+////////// --- Administrative notice properties
 	/**
 	 * The type of the notice
 	 */
-	@MarshallField(as="type")
+	@MarshallField(as="typeNotice")
 	@Getter @Setter private DN00AdministrativeNoticeType _type;
-	
-////////// Dates
     /**
      * Date when the notice was issued
      */
@@ -57,36 +55,33 @@ public class DN00AdministrativeNotice
     /**
      * Date when the notice was readed (acknowledged or rejected) by the recipient
      */
-    @MarshallField(as="readedAt",dateFormat=@MarshallDateFormat(use= MarshallField.DateFormat.ISO8601),
+    @MarshallField(as="readAt",dateFormat=@MarshallDateFormat(use= MarshallField.DateFormat.ISO8601),
     			   whenXml=@MarshallFieldAsXml(attr=true))
-    @Getter @Setter private Instant _readedAt;
-    
-////////// State
+    @Getter @Setter private Instant _readAt;
     /**
      * The state of the notice
      */
     @MarshallField(as="state",
     			   whenXml=@MarshallFieldAsXml(attr=true))
     @Getter @Setter private DN00AdministrativeNoticeStateCode _state;
-    
-////////// Description by language
     /**
      * Description - Subject or description of the procedure.
      */
-    @MarshallField(as="actSubjectByLanguage")
-    @Getter @Setter private LanguageTexts _actSubjectByLanguage;
+    @MarshallField(as="subjectByLanguage")
+    @Getter @Setter private LanguageTexts _subjectByLanguage;
+    
 	@MarshallIgnore
-    @Getter private final LanguageTextsWrapper<DN00AdministrativeNotice> _actSubject = LanguageTextsWrapper.at(this)
-																							 .wrap(new HasLanguageTexts() {
-																										@Override
-																										public LanguageTexts get() {
-																											return _actSubjectByLanguage;
-																										}
-																										@Override
-																										public void set(final LanguageTexts langTexts) {
-																											_actSubjectByLanguage = langTexts;
-																										}
-																							 		});
+    @Getter private final transient LanguageTextsWrapper<DN00AdministrativeNotice> _subject = LanguageTextsWrapper.at(this)
+																									.wrap(new HasLanguageTexts() {
+																												@Override
+																												public LanguageTexts get() {
+																													return _subjectByLanguage;
+																												}
+																												@Override
+																												public void set(final LanguageTexts langTexts) {
+																													_subjectByLanguage = langTexts;
+																												}
+																									 	   });
 /////////////////////////////////////////////////////////////////////////////////////////
 //	DISPLAY NAME
 /////////////////////////////////////////////////////////////////////////////////////////
@@ -97,9 +92,9 @@ public class DN00AdministrativeNotice
 		//		2st: the record description
 		//  	3nd: the procedure name
 		//  	4rd: the service name
-		return _actSubjectByLanguage != null
-					? _actSubjectByLanguage
-					: _record != null 
+		return _subjectByLanguage != null
+					? _subjectByLanguage
+					: _record != null
 							? _record.getDisplayNameByLanguage()
 							: null;
 	}
