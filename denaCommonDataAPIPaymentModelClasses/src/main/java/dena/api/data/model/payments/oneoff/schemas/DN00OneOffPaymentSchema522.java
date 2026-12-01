@@ -1,5 +1,7 @@
 package dena.api.data.model.payments.oneoff.schemas;
 
+import java.time.DateTimeException;
+import java.time.LocalDate;
 import java.util.regex.Matcher;
 
 import dena.api.data.model.oids.DN00DataFinancialIDs.DN00PaymentID;
@@ -123,5 +125,63 @@ public record DN00OneOffPaymentSchema522(DN00OneOffPaymentGeoAdministrativeUnits
 		return DN00OneOffPaymentSchemaFormat.F_522.getPattern()
 											.matcher(str)
 											.matches();
+	}
+/////////////////////////////////////////////////////////////////////////////////////////
+//SUPPORT METHODS
+/////////////////////////////////////////////////////////////////////////////////////////
+	public LocalDate getDueDate() {
+		try {
+			// Formato:
+			// DTTTEE A JJJ
+			// 1039122065
+			//       ^ ^^^
+			//       | |
+			//       | +--- día juliano
+			//       +----- último dígito del año límite
+			int ejercicio = Integer.parseInt(this.identificationWithoutSurcharge.asString().substring(4, 6));
+			int ultimoDigitoAnio = Character.digit(this.identificationWithoutSurcharge.asString().charAt(6), 10);
+			int diaJuliano = Integer.parseInt(this.identificationWithoutSurcharge.asString().substring(7, 10));
+			
+			// Reconstruimos el año del ejercicio.
+			// Ejemplo: 12 -> 2012
+			int anioEjercicio = 2000 + ejercicio;
+			
+			// La fecha límite puede estar en otra década respecto al ejercicio.
+			int decada = (anioEjercicio / 10) * 10;
+			int anioLimite = decada + ultimoDigitoAnio;
+			
+			// Si queda antes del ejercicio, corresponde a la década siguiente.
+			if (anioLimite < anioEjercicio) {
+				anioLimite += 10;
+			}
+			
+			return LocalDate.ofYearDay(anioLimite, diaJuliano);
+		} catch (NumberFormatException | DateTimeException e) {
+			return null;
+		}
+	}
+	public LocalDate getSurchargeDueDate() {
+		try {
+			int ejercicio = Integer.parseInt(this.identificationWithoutSurcharge.asString().substring(4, 6));
+			int ultimoDigitoAnio = Character.digit(this.identificationWithSurcharge.asString().charAt(6), 10);
+			int diaJuliano = Integer.parseInt(this.identificationWithSurcharge.asString().substring(7, 10));
+			
+			// Reconstruimos el año del ejercicio.
+			// Ejemplo: 12 -> 2012
+			int anioEjercicio = 2000 + ejercicio;
+			
+			// La fecha límite puede estar en otra década respecto al ejercicio.
+			int decada = (anioEjercicio / 10) * 10;
+			int anioLimite = decada + ultimoDigitoAnio;
+			
+			// Si queda antes del ejercicio, corresponde a la década siguiente.
+			if (anioLimite < anioEjercicio) {
+				anioLimite += 10;
+			}
+			
+			return LocalDate.ofYearDay(anioLimite, diaJuliano);
+		} catch (NumberFormatException | DateTimeException e) {
+			return null;
+		}
 	}
 }

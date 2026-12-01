@@ -7,10 +7,12 @@ import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import r01f.objectstreamer.annotations.MarshallPolymorphicTypeInfo;
 import r01f.objectstreamer.annotations.MarshallPolymorphicTypeInfo.MarshalTypeInfoIncludeCase;
-import r01f.oids.OID;
 import r01f.objectstreamer.annotations.MarshallType;
+import r01f.oids.OID;
 import r01f.types.CanBeRepresentedAsString;
 import r01f.types.money.Money;
+import r01f.types.money.MoneyBuilder;
+import r01f.types.money.MoneyCurrencies;
 import r01f.util.types.Numbers;
 import r01f.util.types.Strings;
 
@@ -134,6 +136,7 @@ public abstract class DN00OneOffPaymentSchemaParts {
 	   implements DN00IsOneOffPaymentFormatPart<String> {
 		
 		private static final int REFERENCE_WITH_DCC_LENGTH = 12;
+		
 		private static final int REFERENCE_FOR_SURCHARGED_WITH_DCC_LENGTH = REFERENCE_WITH_DCC_LENGTH + 2;
 		
 		DN00OneOffPaymentReferenceWithControlDigits(final DN00OneOffPaymentKey idWithoutControlDigits) {
@@ -229,6 +232,12 @@ public abstract class DN00OneOffPaymentSchemaParts {
 		}
 		public long asEuroCents() {
 			return this.id;
+		}
+		public Money asMoneyEuroCents() {
+			return MoneyBuilder.create(this.id)
+							   .cents()
+							   .of(MoneyCurrencies.EUR)
+							   .build();
 		}
 	}
 	

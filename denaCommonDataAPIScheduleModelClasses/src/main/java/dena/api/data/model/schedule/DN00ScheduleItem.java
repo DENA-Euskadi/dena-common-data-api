@@ -28,13 +28,13 @@ import r01f.types.datetime.Year;
 
 @MarshallType(as = "scheduleItem")
 @Accessors(prefix="_")
-public class DN00ScheduleItem  
+public class DN00ScheduleItem
 	 extends DN00DENADataExchangedObjectBase<DN00ScheduleItemOID,DN00ScheduleItemID,
 	 										 DN00ScheduleItem>
   implements DN00IsScheduleDataObject,
   			 DN00IsAdministrativeServiceProcedureRecordDependent,
   			 DN00IsDENADataExchangedObject {
-	
+
 	private static final long serialVersionUID = 4215986993539476021L;
 /////////////////////////////////////////////////////////////////////////////////////////
 //	FIELDS
@@ -53,34 +53,34 @@ public class DN00ScheduleItem
 	@MarshallField(as="monthOfYear",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter private MonthOfYear _monthOfYear;
-	
+
 	@MarshallField(as="dayOfMonth",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter private DayOfMonth _dayOfMonth;
-	
+
 ////////// --- Time
 	@MarshallField(as="hourOfDay",
 				   whenXml=@MarshallFieldAsXml(attr=true))
-	@Getter @Setter private HourOfDay _hourOfDay;	
-	
+	@Getter @Setter private HourOfDay _hourOfDay;
+
 	@MarshallField(as="minuteOfHour",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter private MinuteOfHour _minuteOfHour;
-	
+
 ////////// Duration minutes (0 if milestone)
 	@MarshallField(as="durationMinutes",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter private int _durationMinutes;
-	
+
 ////////// --- Priority (high, medium, low...) & type (reminder, in-person appointment, phone call appointment, video call appointment, chat appointment)
 	@MarshallField(as="priority",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter private DN00ScheduleItemPriority _priority;
-	
-	@MarshallField(as="type",
+
+	@MarshallField(as="typeSchedule",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter private DN00ScheduleItemType _type;
-	
+
 ////////// Subject & details
 	@MarshallField(as="subject",
 				   whenXml=@MarshallFieldAsXml(attr=true))
@@ -104,7 +104,7 @@ public class DN00ScheduleItem
 	@MarshallField(as="contactInfo")
 	@Getter @Setter private ContactInfo _contactInfo;
 /////////////////////////////////////////////////////////////////////////////////////////
-//	
+//
 /////////////////////////////////////////////////////////////////////////////////////////
 	public void setAt(final LocalDateTime at) {
 		this.setYear(Year.of(at));
@@ -121,8 +121,8 @@ public class DN00ScheduleItem
 		this.setMinuteOfHour(MinuteOfHour.of(at));
 	}
 /////////////////////////////////////////////////////////////////////////////////////////
-//	
-/////////////////////////////////////////////////////////////////////////////////////////	
+//
+/////////////////////////////////////////////////////////////////////////////////////////
 	public boolean isMilestone() {
 		return this.getDurationMinutes() == 0;
 	}

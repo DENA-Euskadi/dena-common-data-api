@@ -82,7 +82,8 @@ public class DN00PersonEnrollmentBase<SELF_TYPE extends DN00PersonEnrollmentBase
     @MarshallField(as="institutionNameByLanguage")
     @Getter @Setter protected LanguageTexts _institutionNameByLanguage;
 
-    @MarshallIgnore
+    @SuppressWarnings("unchecked")
+	@MarshallIgnore
     @Getter protected final transient LanguageTextsWrapper<SELF_TYPE> _institutionName = LanguageTextsWrapper.at((SELF_TYPE)this)
                                                                                             .wrap(new HasLanguageTexts() {
                                                                                                        @Override
@@ -100,6 +101,14 @@ public class DN00PersonEnrollmentBase<SELF_TYPE extends DN00PersonEnrollmentBase
      */
     @MarshallField(as = "state")
     @Getter @Setter private DN00PersonEnrollmentState _state;
+    
+//////////--- Ownership
+	/**
+	* Ownership of enrollment ( self or legal when the enrollment is about children f.e ) 
+	*/
+	@MarshallField(as = "ownership")
+	@Getter @Setter private DN00PersonEnrollmentOwnership _ownership;
+    
 /////////////////////////////////////////////////////////////////////////////////////////
 //	DISPLAY NAME
 /////////////////////////////////////////////////////////////////////////////////////////

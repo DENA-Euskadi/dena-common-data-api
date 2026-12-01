@@ -2,6 +2,7 @@ package dena.api.data.model.personregister;
 
 import dena.api.data.model.DN00StateWithDescriptionBase;
 import lombok.experimental.Accessors;
+import r01f.locale.LanguageTexts;
 import r01f.objectstreamer.annotations.MarshallType;
 
 @MarshallType(as="administrativePersonRegisterEntryState")
@@ -20,6 +21,10 @@ public class DN00AdministrativePersonRegisterEntryState
 	}
 	public DN00AdministrativePersonRegisterEntryState(final DN00AdministrativePersonRegisterStateCode code) {
 		super(code);
+	}
+	public DN00AdministrativePersonRegisterEntryState(final DN00AdministrativePersonRegisterStateCode code,
+													  final LanguageTexts texts) {
+		super(code, texts);
 	}
 /////////////////////////////////////////////////////////////////////////////////////////
 //	

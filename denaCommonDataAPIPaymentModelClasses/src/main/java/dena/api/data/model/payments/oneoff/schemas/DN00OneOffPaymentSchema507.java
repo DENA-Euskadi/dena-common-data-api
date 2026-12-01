@@ -1,5 +1,9 @@
 package dena.api.data.model.payments.oneoff.schemas;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.regex.Matcher;
 
 import dena.api.data.model.oids.DN00DataFinancialIDs.DN00PaymentID;
@@ -11,8 +15,6 @@ import dena.api.data.model.payments.oneoff.schemas.DN00OneOffPaymentSchemaParts.
 import dena.api.data.model.payments.oneoff.schemas.DN00OneOffPaymentSchemaParts.DN00OneOffPaymentReference;
 import r01f.objectstreamer.annotations.MarshallType;
 
-
-
 @MarshallType(as="schema", typeId = "schema507")
 public record DN00OneOffPaymentSchema507(   DN00OneOffPaymentIssuerOrg  issuer,
 										    DN00OneOffPaymentFamily     suffix,
@@ -20,6 +22,10 @@ public record DN00OneOffPaymentSchema507(   DN00OneOffPaymentIssuerOrg  issuer,
 										    DN00OneOffPaymentKey        identification,
 										    DN00OneOffPaymentAmount     amount) 
    implements DN00IsOneOffPaymentSchema {
+	
+	private static final DateTimeFormatter FECHA_LIMITE_FORMAT = DateTimeFormatter.ofPattern("ddMMuu")
+																				  .withResolverStyle(ResolverStyle.STRICT);
+	
 /////////////////////////////////////////////////////////////////////////////////////////
 //	
 /////////////////////////////////////////////////////////////////////////////////////////	
@@ -59,5 +65,25 @@ public record DN00OneOffPaymentSchema507(   DN00OneOffPaymentIssuerOrg  issuer,
 		return DN00OneOffPaymentSchemaFormat.F_507.getPattern()
 											.matcher(str)
 											.matches();
-	}	
+	}
+	
+/////////////////////////////////////////////////////////////////////////////////////////
+// SUPPORT METHODS
+/////////////////////////////////////////////////////////////////////////////////////////
+	public LocalDate getDueDate() {
+		// En formato 507, solo se interpreta como fecha cuando el sufijo es >= 500
+		if (!this.suffix.asString().matches("\\d{3}") || Integer.parseInt(this.suffix.asString()) < 500) {
+			return null;
+		}
+		// La identificación debe ser DDMMAA
+		if (!this.identification.asString().matches("\\d{6}")) {
+			return null;
+		}
+		try {
+			return LocalDate.parse(this.identification.asString(), FECHA_LIMITE_FORMAT);
+		} catch (DateTimeParseException e) {
+			return null;
+		}
+	}
+	
 }

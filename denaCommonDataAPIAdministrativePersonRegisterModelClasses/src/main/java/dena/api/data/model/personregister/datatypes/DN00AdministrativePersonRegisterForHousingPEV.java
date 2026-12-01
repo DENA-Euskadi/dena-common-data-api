@@ -5,9 +5,9 @@ import lombok.experimental.Accessors;
 import r01f.objectstreamer.annotations.MarshallType;
 
 /**
- * Administrative person register for the housing subjective right (PEV).
+ * Administrative person register for the housing finantial assistance (PEV).
  *
- * Spanish "Registro Prestación Sujeto a Vivienda".
+ * Spanish "Registro Prestación Económica Vivienda".
  */
 @MarshallType(as = "administrativePersonRegisterForHousingPEV")
 @Accessors(prefix = "_")

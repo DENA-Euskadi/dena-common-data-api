@@ -1,5 +1,6 @@
 package dena.api.data.model.payments;
 
+import java.time.Instant;
 import java.time.LocalDate;
 
 import dena.api.data.model.DN00IsDENADataModelObject;
@@ -36,19 +37,22 @@ public class DN00PaymentDates
 	@Getter @Setter private LocalDate _surchargeDueDate;
 	/**
 	 * The due date	
+	 * TODO: for what??
 	 */
 	@MarshallField(as="surchargedAt",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter private LocalDate _surchargedAt;
 	/**
+	 * The payment issued date.
+	 */
+	@MarshallField(as="issuedAt",
+			whenXml=@MarshallFieldAsXml(attr=true))
+	@Getter @Setter private Instant _issuedAt;
+	/**
 	 * The payment date (if any)
 	 */
 	@MarshallField(as="paidAt",
 				   whenXml=@MarshallFieldAsXml(attr=true))
-	@Getter @Setter private LocalDate _paidAt;
-
-	@MarshallField(as="issuedAt",
-			whenXml=@MarshallFieldAsXml(attr=true))
-	@Getter @Setter private LocalDate _issuedAt;
+	@Getter @Setter private Instant _paidAt;
 
 }

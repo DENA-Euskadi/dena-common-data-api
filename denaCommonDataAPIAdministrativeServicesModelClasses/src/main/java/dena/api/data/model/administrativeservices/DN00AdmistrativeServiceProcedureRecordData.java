@@ -26,12 +26,21 @@ public class DN00AdmistrativeServiceProcedureRecordData
 	@MarshallField(as="createdAt",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter protected Instant _createdAt;
+		
+	/**
+	 * The record open date
+	 */
+	@MarshallField(as="openedAt",
+				   whenXml=@MarshallFieldAsXml(attr=true))
+	@Getter @Setter protected Instant _openedAt;
+	
 	/**
 	 * The record last modified date
 	 */
 	@MarshallField(as="lastModifiedAt",
 				   whenXml=@MarshallFieldAsXml(attr=true))
 	@Getter @Setter protected Instant _lastModifiedAt;
+		
 	/**
 	 * The state 
 	 */

@@ -20,7 +20,6 @@ public class DN00PersonData
              DN00IsDENADataExchangedObject {
 
     private static final long serialVersionUID = 2949410409725810058L;
-
 //////////////////////////////////////////////////////////////////////////////
 // 	FIELDS
 //////////////////////////////////////////////////////////////////////////////
@@ -33,8 +32,7 @@ public class DN00PersonData
      * Bank account information.
      */
     @MarshallField(as = "bankAccountData")
-    @Getter @Setter private DN00PersonDataCollection<DN00PersonDataItemForBankAccount> _bankAccountData;
-    
+    @Getter @Setter private DN00PersonDataCollection<DN00PersonDataItemForBankAccount> _bankAccountData;    
 /////////////////////////////////////////////////////////////////////////////////////////
 //	
 /////////////////////////////////////////////////////////////////////////////////////////
@@ -43,4 +41,18 @@ public class DN00PersonData
 		if (_contactData != null) outDataCategories.add(_contactData.getDataCategory());
 		return outDataCategories;
 	}
+/////////////////////////////////////////////////////////////////////////////////////////
+//
+/////////////////////////////////////////////////////////////////////////////////////////
+    public void addBankAccountItem(final DN00PersonDataItemForBankAccount item) {
+    	 if (_bankAccountData == null) 
+    		 _bankAccountData = new  DN00PersonDataCollection<>(DN00PersonDataCategory.BANK_ACCOUNT);
+    	_bankAccountData.addItem(item);
+    }
+    
+    public void addContactItem(final DN00PersonDataItemForContact item) {
+   	 if (_contactData == null) 
+   		_contactData = new  DN00PersonDataCollection<>(DN00PersonDataCategory.CONTACT);
+   	  _contactData.addItem(item);
+   }  
 }
